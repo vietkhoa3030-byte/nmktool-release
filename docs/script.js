@@ -351,6 +351,7 @@ document.getElementById('faqList')?.addEventListener('click', (e) => {
 // SCROLL REVEAL
 // ============================================
 function initScrollReveal() {
+  const selector = '.reveal, .reveal-left, .reveal-right, .stagger-children';
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -362,9 +363,23 @@ function initScrollReveal() {
     rootMargin: '0px 0px -40px 0px'
   });
 
-  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger-children').forEach(el => {
+  document.querySelectorAll(selector).forEach(el => {
     observer.observe(el);
   });
+
+  // Fallback khi nhảy anchor tức thời: hiện các khối đã đi qua
+  let revealTick = false;
+  window.addEventListener('scroll', () => {
+    if (revealTick) return;
+    revealTick = true;
+    requestAnimationFrame(() => {
+      revealTick = false;
+      const limit = window.innerHeight - 40;
+      document.querySelectorAll(selector + ':not(.visible)').forEach(el => {
+        if (el.getBoundingClientRect().top < limit) el.classList.add('visible');
+      });
+    });
+  }, { passive: true });
 }
 
 // ============================================
