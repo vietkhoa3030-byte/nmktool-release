@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NMKTOOL — Bộ công cụ biện pháp thi công &amp; kết cấu CAD cho AutoCAD, ZWCAD</title>
+  <meta name="description" content="NMKTOOL — Bộ công cụ tự động hóa bản vẽ biện pháp thi công và mặt bằng kết cấu KATA trên AutoCAD 2018–2027 và ZWCAD 2026: giàn giáo Ringlock, Giáo nêm, Giáo H &amp; Bao che, cốp pha dầm – cột vách – móng – nhôm, bảng khối lượng và trình xem 3D Web." />
+  <meta name="keywords" content="NMKTOOL, AutoCAD plugin, ZWCAD, biện pháp thi công, KATA, Ringlock, giáo nêm, giáo H, bao che, cốp pha dầm, cốp pha nhôm, cốp pha móng, bảng khối lượng, 3D Web, Nguyễn Việt Khoa" />
+  <meta name="author" content="Nguyễn Việt Khoa" />
+  <meta property="og:title" content="NMKTOOL — Bộ công cụ biện pháp thi công &amp; kết cấu CAD" />
+  <meta property="og:description" content="KATA+, Ringlock, Giáo nêm, Giáo H &amp; Bao che, cốp pha dầm – cột vách – móng – nhôm, bảng khối lượng và 3D Web trên AutoCAD 2018–2027 &amp; ZWCAD 2026." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/x-icon" href="images/logo.ico" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================
+       NAVIGATION
+       ============================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon"><img src="images/logo-nav.png" alt="NMKTOOL" /></div>
+        <span class="nav-logo-text" data-vi="NMKTOOL CAD Tools" data-en="NMKTOOL CAD Tools">NMKTOOL CAD Tools</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#features" data-vi="Tính năng" data-en="Features">Tính năng</a>
+        <a href="#commands" data-vi="Bảng lệnh" data-en="Commands">Bảng lệnh</a>
+        <a href="#gallery" data-vi="Hình ảnh" data-en="Gallery">Hình ảnh</a>
+        <a href="#pricing" data-vi="Báo giá" data-en="Pricing">Báo giá</a>
+        <a href="#compatibility" data-vi="Tương thích" data-en="Compatibility">Tương thích</a>
+        <a href="#faq" data-vi="FAQ" data-en="FAQ">FAQ</a>
+        <a href="#custom-service" data-vi="Dịch vụ" data-en="Services">Dịch vụ</a>
+        <div class="lang-switch">
+          <button class="lang-btn active" id="langVi" onclick="switchLang('vi')">VI</button>
+          <button class="lang-btn" id="langEn" onclick="switchLang('en')">EN</button>
+        </div>
+        <a href="#pricing" class="nav-cta" data-vi="Tải ngay" data-en="Download">Tải ngay</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO SECTION
+       ============================================ -->
+  <section class="hero section" id="hero">
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span id="versionBadge" data-vi="Phiên bản 2.1.0.33 — Mới nhất" data-en="Version 2.1.0.33 — Latest">Phiên bản 2.1.0.33 — Mới nhất</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-vi="Bộ công cụ" data-en="The Ultimate">Bộ công cụ</span><br />
+          <span class="gradient-text" data-vi="Biện pháp thi công" data-en="Construction Toolkit">Biện pháp thi công</span><br />
+          <span class="hero-line-nowrap" data-vi="cho AutoCAD &amp; ZWCAD" data-en="for AutoCAD &amp; ZWCAD">cho AutoCAD &amp; ZWCAD</span>
+        </h1>
+
+        <p class="hero-description" data-vi="Tự động triển khai mặt bằng kết cấu KATA, giàn giáo Ringlock – Giáo nêm – Giáo H, cốp pha dầm – cột vách – móng – nhôm cùng bảng khối lượng và mô hình 3D Web ngay trên AutoCAD &amp; ZWCAD." data-en="Automate KATA structural layouts, Ringlock – Wedge – H-Frame scaffolding, beam / column / wall / foundation / aluminium formwork with bills of materials and 3D Web models directly in AutoCAD &amp; ZWCAD.">
+          Tự động triển khai mặt bằng kết cấu KATA, giàn giáo Ringlock – Giáo nêm – Giáo H, cốp pha dầm – cột vách – móng – nhôm cùng bảng khối lượng và mô hình 3D Web ngay trên AutoCAD &amp; ZWCAD.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="https://github.com/vietkhoa3030-byte/nmktool-release/releases/latest" target="_blank" rel="noopener" data-release-link class="btn btn-primary">
+            <span>⬇</span>
+            <span data-vi="Tải về ngay" data-en="Download Now">Tải về ngay</span>
+          </a>
+          <a href="#features" class="btn btn-secondary">
+            <span>▶</span>
+            <span data-vi="Xem tính năng" data-en="View Features">Xem tính năng</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="stat-number" data-count="160">0</div>
+            <div class="stat-label" data-vi="Lệnh CAD" data-en="CAD Commands">Lệnh CAD</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-number" data-count="11" data-suffix="">0</div>
+            <div class="stat-label" data-vi="Tab chức năng" data-en="Function Tabs">Tab chức năng</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-number" data-count="2" data-suffix="">0</div>
+            <div class="stat-label" data-vi="Nền tảng CAD" data-en="CAD Platforms">Nền tảng CAD</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-logo">
+          <img src="images/logo-hero.png" alt="NMKTOOL — Nguyễn Việt Khoa" />
+        </div>
+
+        <div class="hero-visual-card">
+          <div class="floating-badge badge-top">
+            <span>🏗️</span>
+            <span data-vi="Ringlock · Giáo nêm · Giáo H &amp; Bao che" data-en="Ringlock · Wedge · H-Frame &amp; Protection">Ringlock · Giáo nêm · Giáo H &amp; Bao che</span>
+          </div>
+
+          <div class="hero-terminal">
+            <div class="terminal-header">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="terminal-title">NMKTOOL Command Line</span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-line">
+                <span class="terminal-prompt">Command:</span>
+                <span class="terminal-cmd">NMK</span>
+              </div>
+              <div class="terminal-output terminal-success" data-vi="✓ Mở Palette NMKTOOL — 11 tab chức năng" data-en="✓ NMKTOOL Palette opened — 11 tabs">✓ Mở Palette NMKTOOL — 11 tab chức năng</div>
+              <div class="terminal-output" data-vi="  → KATA+ · Ringlock · Giáo nêm · Giáo H · Cốp pha · Nhôm" data-en="  → KATA+ · Ringlock · Wedge · H-Frame · Formwork · Aluminium">  → KATA+ · Ringlock · Giáo nêm · Giáo H · Cốp pha · Nhôm</div>
+              <br>
+              <div class="terminal-line">
+                <span class="terminal-prompt">Command:</span>
+                <span class="terminal-cmd">NMKR_VRS</span>
+              </div>
+              <div class="terminal-output terminal-success" data-vi="✓ Rải giáo sàn Ringlock thành công" data-en="✓ Ringlock slab scaffolding generated">✓ Rải giáo sàn Ringlock thành công</div>
+              <div class="terminal-output" data-vi="  → Bước 1200;600 | Giằng chéo | Xà gồ 4000;3000;2000" data-en="  → Spacing 1200;600 | Bracing | Purlins 4000;3000;2000">  → Bước 1200;600 | Giằng chéo | Xà gồ 4000;3000;2000</div>
+              <br>
+              <div class="terminal-line">
+                <span class="terminal-prompt">Command:</span>
+                <span class="terminal-cmd">NMKVANSAN</span>
+              </div>
+              <div class="terminal-output terminal-success" data-vi="✓ Rải ván khuôn sàn 1220×2440 hoàn tất" data-en="✓ 1220×2440 slab formwork laid out">✓ Rải ván khuôn sàn 1220×2440 hoàn tất</div>
+              <div class="terminal-output" data-vi="  → Tự trừ lỗ mở | Miếng cắt tự ghép tấm" data-en="  → Openings auto-subtracted | Cut pieces paired">  → Tự trừ lỗ mở | Miếng cắt tự ghép tấm</div>
+              <br>
+              <div class="terminal-line">
+                <span class="terminal-prompt">Command:</span>
+                <span class="terminal-cmd terminal-highlight">NMKWEB3DBOM</span>
+              </div>
+              <div class="terminal-output terminal-success" data-vi="✓ Đồng bộ 2D – BOM – 3D &amp; xuất Excel ▸" data-en="✓ 2D – BOM – 3D synced &amp; exported to Excel ▸">✓ Đồng bộ 2D – BOM – 3D &amp; xuất Excel ▸</div>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-bottom">
+            <span>📊</span>
+            <span data-vi="Bảng khối lượng &amp; 3D Web" data-en="BOM &amp; 3D Web Viewer">Bảng khối lượng &amp; 3D Web</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FEATURES SECTION
+       ============================================ -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">
+          <span>⚡</span>
+          <span data-vi="Tính năng" data-en="Features">Tính năng</span>
+        </span>
+        <h2 class="section-title" data-vi="Một Palette — trọn quy trình thi công" data-en="One Palette — the Full Construction Workflow">Một Palette — trọn quy trình thi công</h2>
+        <p class="section-subtitle" data-vi="Từ mặt bằng kết cấu KATA đến giàn giáo, cốp pha, mô hình 3D Web và bảng khối lượng — tất cả trong 11 tab của NMKTOOL." data-en="From KATA structural plans to scaffolding, formwork, 3D Web models and bills of materials — everything lives in the 11 tabs of NMKTOOL.">Từ mặt bằng kết cấu KATA đến giàn giáo, cốp pha, mô hình 3D Web và bảng khối lượng — tất cả trong 11 tab của NMKTOOL.</p>
+      </div>
+
+      <div class="features-grid stagger-children reveal">
+        <!-- Feature 1: KATA+ -->
+        <div class="feature-card" data-accent="cyan" id="feature-kata">
+          <div class="feature-icon"><img src="images/icons/kata.png" alt="" loading="lazy" /></div>
+          <h3>
+            <span data-vi="KATA+ — Vẽ MBKC" data-en="KATA+ — Structural Plan">KATA+ — Vẽ MBKC</span>
+            <span class="feature-count">NMKKATA</span>
+          </h3>
+          <p data-vi="Dựng nhanh mặt bằng kết cấu chuẩn KATA: ô sàn tự nhận diện theo hatch, block dầm KATA, cột/vách và lõi thang — đầu vào cho mọi phân hệ." data-en="Build KATA structural plans in seconds: slabs detected from hatch, KATA beam blocks, columns, walls and cores — the input for every module.">Dựng nhanh mặt bằng kết cấu chuẩn KATA: ô sàn tự nhận diện theo hatch, block dầm KATA, cột/vách và lõi thang — đầu vào cho mọi phân hệ.</p>
+        </div>
+
+        <!-- Feature 2: Ringlock -->
+        <div class="feature-card" data-accent="emerald" id="feature-ringlock">
+          <div class="feature-icon"><img src="images/icons/ringlock.png" alt="" loading="lazy" /></div>
+          <h3>
+            <span data-vi="Ringlock" data-en="Ringlock">Ringlock</span>
+            <span class="feature-count">NMKR</span>
+          </h3>
+          <p data-vi="Rải giáo sàn, giáo khối 4×4/3×3, giáo dầm, giằng chéo, xà gồ chính – phụ, ván khuôn 1220×2440, mặt cắt, bảng khối lượng và 3D." data-en="Lay out slab scaffolding, 4×4/3×3 block scaffolding, beam scaffolding, bracing, main/secondary purlins, 1220×2440 formwork, sections, BOM and 3D.">Rải giáo sàn, giáo khối 4×4/3×3, giáo dầm, giằng chéo, xà gồ chính – phụ, ván khuôn 1220×2440, mặt cắt, bảng khối lượng và 3D.</p>
+        </div>
+
+        <!-- Feature 3: Giáo nêm -->
+        <div class="feature-card" data-accent="amber" id="feature-giaonem">
+          <div class="feature-icon"><img src="images/icons/giaonem.png" alt="" loading="lazy" /></div>
+          <h3>
+            <span data-vi="Giáo nêm" data-en="Wedge Scaffolding">Giáo nêm</span>
+            <span class="feature-count">NMKW</span>
+          </h3>
+          <p data-vi="Tối ưu riêng cho hệ giáo nêm: rải sàn/dầm, chống dầm, consol, tự tính tầng giằng theo nút nêm, ván khuôn, khối lượng và 3D chi tiết." data-en="Purpose-built for wedge scaffolding: slab/beam layout, beam props, cantilever brackets, tie levels computed from wedge nodes, formwork, BOM and detailed 3D.">Tối ưu riêng cho hệ giáo nêm: rải sàn/dầm, chống dầm, consol, tự tính tầng giằng theo nút nêm, ván khuôn, khối lượng và 3D chi tiết.</p>
+        </div>
+
+        <!-- Feature 4: Giáo H & Bao che -->
+        <div class="feature-card" data-accent="teal" id="feature-giaoh">
+          <div class="feature-icon"><img src="images/icons/giaoh.png" alt="" loading="lazy" /></div>
+          <h3>
+            <span data-vi="Giáo H &amp; Bao che" data-en="H-Frame &amp; Protection">Giáo H &amp; Bao che</span>
+            <span class="feature-count">NMKGIAOH</span>
+          </h3>
+          <p data-vi="Giáo khung H chống sàn/dầm với 3D đầy đủ thành dầm; giáo bao che, dầm I, lưới hứng rơi, mặt đứng – mặt cạnh và khối lượng xuất Excel." data-en="H-frame scaffolding for slabs and beams with full 3D; facade protection, I-beams, safety nets, elevation and side views plus Excel quantities.">Giáo khung H chống sàn/dầm với 3D đầy đủ thành dầm; giáo bao che, dầm I, lưới hứng rơi, mặt đứng – mặt cạnh và khối lượng xuất Excel.</p>
+        </div>
+
+        <!-- Feature 5: Cốp pha dầm -->
+        <div class="feature-card" data-accent="rose" id="feature-beam">
+          <div class="feature-icon"><img src="images/icons/cop-pha-dam.png" alt="" loading="lazy" /></div>
+          <h3>
+            <span data-vi="Cốp pha dầm" data-en="Beam Formwork">Cốp pha dầm</span>
+            <span class="feature-count">NMKCP · NMKCPD</span>
+          </h3>
+          <p data-vi="6 thẻ thông số dầm giữa/biên, ván khuôn, thép hộp, giáo chống, ty ren; cửa sổ thiết kế trực quan, vẽ mặt cắt 1:25 và xem 3D." data-en="6 parameter tabs for interior/edge beams, boards, steel tubes, props, tie rods; visual design window, 1:25 sections and 3D view.">6 thẻ thông số dầm giữa/biên, ván khuôn, thép hộp, giáo chống, ty ren; cửa sổ thiết kế trực quan, vẽ mặt cắt 1:25 và xem 3D.</p>
+        </div>
+
+        <!-- Feature 6: Cột / Vách -->
+        <div class="feature-card" data-accent="purple" id="feature-column">
+          <div class="feature-icon"><img src="images/icons/cot-vach.png" alt="" loading="lazy" /></div>
+          <h3>
+            <span data-vi="Cột / Vách" data-en="Column / Wall">Cột / Vách</span>
+            <span class="feature-count">NMKCV</span>
+          </h3>
+          <p data-vi="Thiết kế đồng bộ mặt bằng – mặt đứng cốp pha cột/vách, ty cắt động, gông, chống xiên và cáp neo; xuất mô hình 3D." data-en="Synchronised plan and elevation formwork for columns/walls, dynamic tie blocks, walers, rakers and anchor cables; 3D model export.">Thiết kế đồng bộ mặt bằng – mặt đứng cốp pha cột/vách, ty cắt động, gông, chống xiên và cáp neo; xuất mô hình 3D.</p>
+        </div>
+
+        <!-- Feature 7: Cốp pha móng -->
+        <div class="feature-card" data-accent="orange" id="feature-foundation">
+          <div class="feature-icon"><img src="images/icons/cop-pha-mong.png" alt="" loading="lazy" /></div>
+          <h3>
+            <span data-vi="Cốp pha móng" data-en="Pile-Cap Formwork">Cốp pha móng</span>
+            <span class="feature-count">NMKMG</span>
+          </h3>
+          <p data-vi="Mặt bằng đài móng, cọc, mặt cắt, giằng móng, taluy, ty ren và xà gồ; bảng khối lượng và trình xem 3D Web." data-en="Pile-cap plan, piles, sections, tie beams, slopes, tie rods and purlins; bill of materials and 3D Web viewer.">Mặt bằng đài móng, cọc, mặt cắt, giằng móng, taluy, ty ren và xà gồ; bảng khối lượng và trình xem 3D Web.</p>
+        </div>
+
+        <!-- Feature 8: Nhôm -->
+        <div class="feature-card" data-accent="blue" id="feature-aluminium">
+          <div class="feature-icon"><img src="images/icons/nhom.png" alt="" loading="lazy" /></div>
+          <h3>
+            <span data-vi="Nhôm cột/vách &amp; sàn/dầm" data-en="Aluminium Column/Wall &amp; Slab/Beam">Nhôm cột/vách &amp; sàn/dầm</span>
+            <span class="feature-count">NMKAL · NMKSD</span>
+          </h3>
+          <p data-vi="Cốp pha nhôm: vẽ tấm theo đường bao, la, bracket, chống rút, tấm sàn, SC/SI, đáy và thành dầm, kicker, thống kê CSV và 3D." data-en="Aluminium formwork: boundary-based panels, walers, brackets, props, slab panels, SC/SI, beam soffits and sides, kickers, CSV take-off and 3D.">Cốp pha nhôm: vẽ tấm theo đường bao, la, bracket, chống rút, tấm sàn, SC/SI, đáy và thành dầm, kicker, thống kê CSV và 3D.</p>
+        </div>
+
+        <!-- Feature 9: Phụ trợ -->
+        <div class="feature-card" data-accent="pink" id="feature-utilities">
+          <div class="feature-icon"><img src="images/icons/phu-tro.png" alt="" loading="lazy" /></div>
+          <h3>
+            <span data-vi="Phụ trợ" data-en="Utilities">Phụ trợ</span>
+            <span class="feature-count">NMKPT · NMKPK</span>
+          </h3>
+          <p data-vi="Mặt đứng giáo H, thang tạm, ty ren 1/2 đầu, ty kẹp V, tuýp, cùm xoay, ván + xà gồ, xà gồ 50×50 / 50×100 và sửa hiển thị wipeout." data-en="H-frame elevations, temporary stairs, single/double tie rods, V-clamps, steel tubes, swivel couplers, boards + purlins, 50×50 / 50×100 purlins and wipeout fix.">Mặt đứng giáo H, thang tạm, ty ren 1/2 đầu, ty kẹp V, tuýp, cùm xoay, ván + xà gồ, xà gồ 50×50 / 50×100 và sửa hiển thị wipeout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       COMMAND REFERENCE SECTION
+       ============================================ -->
+  <section class="commands section" id="commands">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">
+          <span>💻</span>
+          <span data-vi="Bảng lệnh" data-en="Commands">Bảng lệnh</span>
+        </span>
+        <h2 class="section-title" data-vi="160+ lệnh chuyên nghiệp" data-en="160+ Professional Commands">160+ lệnh chuyên nghiệp</h2>
+        <p class="section-subtitle" data-vi="Gõ nhanh tại dòng lệnh CAD hoặc bấm nút trên Palette &amp; Ribbon. Dưới đây là các lệnh tiêu biểu cho từng phân hệ." data-en="Type commands at the CAD command line or click buttons on the Palette &amp; Ribbon. Below are representative commands for each module.">Gõ nhanh tại dòng lệnh CAD hoặc bấm nút trên Palette &amp; Ribbon. Dưới đây là các lệnh tiêu biểu cho từng phân hệ.</p>
+      </div>
+
+      <div class="commands-tabs reveal" id="commandTabs">
+        <button class="cmd-tab active" data-filter="all" data-vi="Tất cả" data-en="All">Tất cả</button>
+        <button class="cmd-tab" data-filter="kata" data-vi="KATA+" data-en="KATA+">KATA+</button>
+        <button class="cmd-tab" data-filter="ringlock" data-vi="Ringlock" data-en="Ringlock">Ringlock</button>
+        <button class="cmd-tab" data-filter="giaonem" data-vi="Giáo nêm" data-en="Wedge">Giáo nêm</button>
+        <button class="cmd-tab" data-filter="giaoh" data-vi="Giáo H &amp; Bao che" data-en="H-Frame &amp; Protection">Giáo H &amp; Bao che</button>
+        <button class="cmd-tab" data-filter="coppha" data-vi="Cốp pha" data-en="Formwork">Cốp pha</button>
+        <button class="cmd-tab" data-filter="nhom" data-vi="Nhôm" data-en="Aluminium">Nhôm</button>
+        <button class="cmd-tab" data-filter="phutro" data-vi="Phụ trợ" data-en="Utilities">Phụ trợ</button>
+        <button class="cmd-tab" data-filter="hethong" data-vi="Hệ thống &amp; 3D" data-en="System &amp; 3D">Hệ thống &amp; 3D</button>
+      </div>
+
+      <div class="commands-table-wrapper reveal">
+        <table class="commands-table" id="commandsTable">
+          <thead>
+            <tr>
+              <th data-vi="Lệnh" data-en="Command">Lệnh</th>
+              <th data-vi="Mô tả" data-en="Description">Mô tả</th>
+              <th data-vi="Nhóm" data-en="Group">Nhóm</th>
+            </tr>
+          </thead>
+          <tbody id="commandsBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GALLERY SECTION
+       ============================================ -->
+  <section class="gallery section" id="gallery">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">
+          <span>🖼️</span>
+          <span data-vi="Hình ảnh thực tế" data-en="Gallery">Hình ảnh thực tế</span>
+        </span>
+        <h2 class="section-title" data-vi="Xem kết quả thực tế" data-en="See Real Results">Xem kết quả thực tế</h2>
+        <p class="section-subtitle" data-vi="Giao diện Palette, mô hình 3D Web và bảng vật tư được tạo tự động bởi NMKTOOL." data-en="Palette UI, 3D Web models and bills of materials generated automatically by NMKTOOL.">Giao diện Palette, mô hình 3D Web và bảng vật tư được tạo tự động bởi NMKTOOL.</p>
+      </div>
+
+      <div class="gallery-grid stagger-children reveal">
+        <div class="gallery-card">
+          <img src="images/gallery-3d-giao-nem.jpg" alt="3D giàn giáo nêm kèm bảng vật tư" loading="lazy" />
+          <div class="gallery-info">
+            <h4 data-vi="3D Giáo nêm &amp; bảng vật tư" data-en="Wedge Scaffolding 3D &amp; BOM">3D Giáo nêm &amp; bảng vật tư</h4>
+            <p data-vi="Mô hình 3D Web toàn bộ giàn giáo nêm kèm bảng thống kê vật tư khớp 100% với mặt bằng." data-en="Full wedge scaffolding 3D Web model with a BOM that matches the 2D layout 100%.">Mô hình 3D Web toàn bộ giàn giáo nêm kèm bảng thống kê vật tư khớp 100% với mặt bằng.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <img src="images/gallery-3d-kich-nem.jpg" alt="Cận cảnh kích U, nêm và giằng" loading="lazy" />
+          <div class="gallery-info">
+            <h4 data-vi="Cận cảnh kích U, nêm &amp; giằng" data-en="Close-up: U-Heads, Wedges &amp; Bracing">Cận cảnh kích U, nêm &amp; giằng</h4>
+            <p data-vi="Chi tiết cấu tạo thực tế: tai nêm, thanh giằng Ø42, kích U và kích chân, chân đế." data-en="Realistic details: wedge heads, Ø42 braces, U-heads, base jacks and base plates.">Chi tiết cấu tạo thực tế: tai nêm, thanh giằng Ø42, kích U và kích chân, chân đế.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <img src="images/gallery-3d-dai-mong.jpg" alt="3D đài móng và giằng móng" loading="lazy" />
+          <div class="gallery-info">
+            <h4 data-vi="3D đài móng &amp; giằng móng" data-en="Pile-Cap &amp; Tie-Beam 3D">3D đài móng &amp; giằng móng</h4>
+            <p data-vi="Mặt bằng, mặt cắt và giằng móng được dựng 3D kèm bảng vật tư: cọc, ty, gông, xà gồ…" data-en="Plan, sections and tie beams rebuilt in 3D with a full BOM: piles, ties, walers, purlins…">Mặt bằng, mặt cắt và giằng móng được dựng 3D kèm bảng vật tư: cọc, ty, gông, xà gồ…</p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <img src="images/gallery-3d-cot-vach.jpg" alt="3D cốp pha cột vách và dầm" loading="lazy" />
+          <div class="gallery-info">
+            <h4 data-vi="3D cột/vách — chống xiên, ty &amp; dầm" data-en="Column/Wall 3D — Rakers, Ties &amp; Beams">3D cột/vách — chống xiên, ty &amp; dầm</h4>
+            <p data-vi="Cốp pha cột/vách, chống xiên, ty xuyên và ván thành dầm hiển thị đồng bộ trong trình xem 3D." data-en="Column/wall formwork, rakers, tie rods and beam side boards shown together in the 3D viewer.">Cốp pha cột/vách, chống xiên, ty xuyên và ván thành dầm hiển thị đồng bộ trong trình xem 3D.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <img class="light" src="images/gallery-palette-ringlock.jpg" alt="Palette NMKTOOL: Ringlock, Cột/Vách và Cốp pha móng" loading="lazy" />
+          <div class="gallery-info">
+            <h4 data-vi="Palette NMKTOOL — 4 phân hệ tiêu biểu" data-en="NMKTOOL Palette — 4 Featured Modules">Palette NMKTOOL — 4 phân hệ tiêu biểu</h4>
+            <p data-vi="Ringlock (Sàn, Dầm), Cột/Vách và Cốp pha móng: thẻ đánh số theo thứ tự thao tác, tự lưu thông số, xem 3D ngay trong Palette." data-en="Ringlock (Slab, Beam), Column/Wall and Pile-Cap Formwork: numbered cards in workflow order, parameters saved, 3D previews right in the Palette.">Ringlock (Sàn, Dầm), Cột/Vách và Cốp pha móng: thẻ đánh số theo thứ tự thao tác, tự lưu thông số, xem 3D ngay trong Palette.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card">
+          <img class="light" src="images/gallery-palette-zone.jpg" alt="Palette Ringlock: Zone, tổ hợp và mặt cắt" loading="lazy" />
+          <div class="gallery-info">
+            <h4 data-vi="Palette Ringlock — Zone, tổ hợp &amp; mặt cắt" data-en="Ringlock Palette — Zone, Config &amp; Sections">Palette Ringlock — Zone, tổ hợp &amp; mặt cắt</h4>
+            <p data-vi="Lưu/đọc Zone, tổ hợp khung giáo, vẽ mặt cắt dầm + sàn và tính khối lượng 3D ngay trên Palette." data-en="Save/read zones, scaffold frame configurations, beam + slab sections and 3D quantities right in the Palette.">Lưu/đọc Zone, tổ hợp khung giáo, vẽ mặt cắt dầm + sàn và tính khối lượng 3D ngay trên Palette.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PRICING SECTION
+       ============================================ -->
+  <section class="pricing section" id="pricing">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">
+          <span>💰</span>
+          <span data-vi="Báo giá &amp; tải về" data-en="Pricing &amp; Download">Báo giá &amp; tải về</span>
+        </span>
+        <h2 class="section-title" data-vi="Cấp quyền linh hoạt, tải về dễ dàng" data-en="Flexible Licensing, Easy Download">Cấp quyền linh hoạt, tải về dễ dàng</h2>
+        <p class="section-subtitle" data-vi="NMKTOOL cấp key theo từng phân hệ hoặc trọn bộ 11 tab (NMK2ALL), gắn với Mã máy. Liên hệ Zalo 0393.879.333 để nhận báo giá và key kích hoạt." data-en="NMKTOOL licenses keys per module or as the full 11-tab suite (NMK2ALL), bound to your Machine ID. Contact Zalo 0393.879.333 for pricing and your activation key.">NMKTOOL cấp key theo từng phân hệ hoặc trọn bộ 11 tab (NMK2ALL), gắn với Mã máy. Liên hệ Zalo 0393.879.333 để nhận báo giá và key kích hoạt.</p>
+      </div>
+
+      <div class="pricing-grid stagger-children reveal">
+        <!-- Per module -->
+        <div class="pricing-card" id="pricing-module">
+          <div class="pricing-icon">🧩</div>
+          <h3 class="pricing-name" data-vi="Theo phân hệ" data-en="Per Module">Theo phân hệ</h3>
+          <p class="pricing-desc" data-vi="Mở khóa đúng tab bạn cần" data-en="Unlock only the tabs you need">Mở khóa đúng tab bạn cần</p>
+
+          <div class="pricing-price">
+            <span class="pricing-amount pricing-amount-text" data-vi="Liên hệ" data-en="Contact">Liên hệ</span>
+            <div class="pricing-period" data-vi="Báo giá theo từng nhóm key" data-en="Pricing per key group">Báo giá theo từng nhóm key</div>
+          </div>
+
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> <span data-vi="Key riêng: VKRINGLOCK, VKWEDGE, VKGIAOH, VKBEAM, VKCOTVACH, VKMONG, VKNHOM, VKKATA" data-en="Individual keys: VKRINGLOCK, VKWEDGE, VKGIAOH, VKBEAM, VKCOTVACH, VKMONG, VKNHOM, VKKATA">Key riêng: VKRINGLOCK, VKWEDGE, VKGIAOH, VKBEAM, VKCOTVACH, VKMONG, VKNHOM, VKKATA</span></li>
+            <li><span class="check">✓</span> <span data-vi="Kích hoạt theo Mã máy (HID)" data-en="Activated by Machine ID (HID)">Kích hoạt theo Mã máy (HID)</span></li>
+            <li><span class="check">✓</span> <span data-vi="Quản lý key trong tab BẢN QUYỀN (NMKLIC)" data-en="Manage keys in the LICENSE tab (NMKLIC)">Quản lý key trong tab BẢN QUYỀN (NMKLIC)</span></li>
+            <li><span class="check">✓</span> <span data-vi="Nhận key sau khi gửi Mã máy qua Zalo" data-en="Receive your key after sending the Machine ID via Zalo">Nhận key sau khi gửi Mã máy qua Zalo</span></li>
+          </ul>
+
+          <button onclick="openRegModal('module')" class="btn btn-secondary btn-pricing" data-vi="💬 Nhận báo giá qua Zalo" data-en="💬 Get a quote on Zalo">💬 Nhận báo giá qua Zalo</button>
+        </div>
+
+        <!-- Full suite -->
+        <div class="pricing-card popular" id="pricing-all">
+          <div class="pricing-popular-badge" data-vi="⭐ Được chọn nhiều nhất" data-en="⭐ Most Popular">⭐ Được chọn nhiều nhất</div>
+          <div class="pricing-icon">🚀</div>
+          <h3 class="pricing-name" data-vi="Trọn bộ 11 tab" data-en="Full 11-Tab Suite">Trọn bộ 11 tab</h3>
+          <p class="pricing-desc" data-vi="Một key mở khóa toàn bộ NMKTOOL" data-en="One key unlocks all of NMKTOOL">Một key mở khóa toàn bộ NMKTOOL</p>
+
+          <div class="pricing-price">
+            <span class="pricing-amount pricing-amount-code">NMK2ALL</span>
+            <div class="pricing-period" data-vi="Key trọn bộ — mọi tính năng" data-en="Master key — every feature">Key trọn bộ — mọi tính năng</div>
+          </div>
+
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> <span data-vi="Mở khóa toàn bộ 11 tab &amp; mọi tính năng" data-en="Unlocks all 11 tabs and every feature">Mở khóa toàn bộ 11 tab &amp; mọi tính năng</span></li>
+            <li><span class="check">✓</span> <span data-vi="Kích hoạt theo Mã máy (HID) + mã phần cứng" data-en="Activated by Machine ID (HID) + hardware ID">Kích hoạt theo Mã máy (HID) + mã phần cứng</span></li>
+            <li><span class="check">✓</span> <span data-vi="Cập nhật trực tiếp trong tab Bản quyền" data-en="Direct updates from the License tab">Cập nhật trực tiếp trong tab Bản quyền</span></li>
+            <li><span class="check">✓</span> <span data-vi="Hỗ trợ kỹ thuật qua Zalo 0393.879.333" data-en="Technical support via Zalo 0393.879.333">Hỗ trợ kỹ thuật qua Zalo 0393.879.333</span></li>
+          </ul>
+
+          <button onclick="openRegModal('all')" class="btn btn-primary btn-pricing" data-vi="💬 Liên hệ nhận key" data-en="💬 Get your key">💬 Liên hệ nhận key</button>
+        </div>
+
+        <!-- Download -->
+        <div class="pricing-card" id="pricing-download">
+          <div class="pricing-icon">⬇️</div>
+          <h3 class="pricing-name" data-vi="Bộ cài mới nhất" data-en="Latest Installer">Bộ cài mới nhất</h3>
+          <p class="pricing-desc" data-vi="Tải và cài đặt trực tiếp từ GitHub" data-en="Download and install straight from GitHub">Tải và cài đặt trực tiếp từ GitHub</p>
+
+          <div class="pricing-price">
+            <span class="pricing-amount" data-vi="Miễn phí" data-en="Free">Miễn phí</span>
+            <div class="pricing-period" data-vi="Bản phát hành mới nhất trên GitHub" data-en="Latest GitHub release">Bản phát hành mới nhất trên GitHub</div>
+          </div>
+
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> <span data-vi="Bộ cài AutoCAD 2018–2027 &amp; ZWCAD 2026" data-en="Installers for AutoCAD 2018–2027 &amp; ZWCAD 2026">Bộ cài AutoCAD 2018–2027 &amp; ZWCAD 2026</span></li>
+            <li><span class="check">✓</span> <span data-vi="Tự sao lưu bản cũ vào thư mục Backups" data-en="Previous version backed up to Backups">Tự sao lưu bản cũ vào thư mục Backups</span></li>
+            <li><span class="check">✓</span> <span data-vi="Giữ nguyên key &amp; thông số đã lưu" data-en="Keys and saved settings preserved">Giữ nguyên key &amp; thông số đã lưu</span></li>
+            <li><span class="check">✓</span> <span data-vi="Thư viện block chuẩn KHOAISO.dwg đi kèm" data-en="Standard KHOAISO.dwg block library included">Thư viện block chuẩn KHOAISO.dwg đi kèm</span></li>
+          </ul>
+
+          <a href="https://github.com/vietkhoa3030-byte/nmktool-release/releases/latest" target="_blank" rel="noopener" data-release-link class="btn btn-secondary btn-pricing" data-vi="⬇ Tải từ GitHub" data-en="⬇ Download from GitHub">⬇ Tải từ GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       COMPATIBILITY SECTION
+       ============================================ -->
+  <section class="compatibility section" id="compatibility">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">
+          <span>🖥️</span>
+          <span data-vi="Tương thích" data-en="Compatibility">Tương thích</span>
+        </span>
+        <h2 class="section-title" data-vi="Hỗ trợ AutoCAD 2018–2027 &amp; ZWCAD 2026" data-en="Supports AutoCAD 2018–2027 &amp; ZWCAD 2026">Hỗ trợ AutoCAD 2018–2027 &amp; ZWCAD 2026</h2>
+        <p class="section-subtitle" data-vi="Plugin được build song song cho .NET 4.8, .NET 8.0 và .NET 10, dùng chung thư viện block chuẩn KHOAISO.dwg đóng gói sẵn trong bộ cài." data-en="Built in parallel for .NET 4.8, .NET 8.0 and .NET 10, sharing the standard KHOAISO.dwg block library bundled with the installer.">Plugin được build song song cho .NET 4.8, .NET 8.0 và .NET 10, dùng chung thư viện block chuẩn KHOAISO.dwg đóng gói sẵn trong bộ cài.</p>
+      </div>
+
+      <div class="compat-grid reveal">
+        <!-- CAD platforms -->
+        <div class="compat-card">
+          <h3>
+            <span>🎯</span>
+            <span data-vi="Nền tảng CAD được hỗ trợ" data-en="Supported CAD Platforms">Nền tảng CAD được hỗ trợ</span>
+          </h3>
+          <div class="compat-list">
+            <div class="compat-item">
+              <span class="compat-check">✓</span>
+              <span class="compat-label">AutoCAD 2018–2024</span>
+              <span class="compat-tag">.NET 4.8</span>
+            </div>
+            <div class="compat-item">
+              <span class="compat-check">✓</span>
+              <span class="compat-label">AutoCAD 2025–2026</span>
+              <span class="compat-tag">.NET 8.0</span>
+            </div>
+            <div class="compat-item">
+              <span class="compat-check">✓</span>
+              <span class="compat-label">AutoCAD 2027</span>
+              <span class="compat-tag">.NET 10</span>
+            </div>
+            <div class="compat-item">
+              <span class="compat-check">✓</span>
+              <span class="compat-label">ZWCAD 2026</span>
+              <span class="compat-tag">.NET 4.8</span>
+            </div>
+            <div class="compat-item">
+              <span class="compat-check">✓</span>
+              <span class="compat-label">KHOAISO.dwg</span>
+              <span class="compat-tag" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-emerald);" data-vi="Có sẵn" data-en="Included">Có sẵn</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Installation -->
+        <div class="compat-card">
+          <h3>
+            <span>📥</span>
+            <span data-vi="Cài đặt nhanh" data-en="Quick Installation">Cài đặt nhanh</span>
+          </h3>
+          <div class="install-steps">
+            <div class="install-step">
+              <div class="install-step-num">1</div>
+              <div class="install-step-text" data-vi="Đóng hoàn toàn AutoCAD / ZWCAD đang mở (bộ cài ZWCAD sẽ từ chối chạy nếu ZWCAD còn mở)." data-en="Close every running AutoCAD / ZWCAD window (the ZWCAD installer refuses to run while ZWCAD is open).">Đóng hoàn toàn AutoCAD / ZWCAD đang mở (bộ cài ZWCAD sẽ từ chối chạy nếu ZWCAD còn mở).</div>
+            </div>
+            <div class="install-step">
+              <div class="install-step-num">2</div>
+              <div class="install-step-text" data-vi="Tải và chạy bộ cài phù hợp bằng quyền Admin: NMKTOOL_SETUP_v…exe (AutoCAD) hoặc NMKTOOL_ZWCAD_2026_SETUP_v…exe (ZWCAD 2026)." data-en="Download and run the matching installer as Administrator: NMKTOOL_SETUP_v…exe (AutoCAD) or NMKTOOL_ZWCAD_2026_SETUP_v…exe (ZWCAD 2026).">Tải và chạy bộ cài phù hợp bằng quyền Admin: NMKTOOL_SETUP_v…exe (AutoCAD) hoặc NMKTOOL_ZWCAD_2026_SETUP_v…exe (ZWCAD 2026).</div>
+            </div>
+            <div class="install-step">
+              <div class="install-step-num">3</div>
+              <div class="install-step-text" data-vi="Mở lại CAD — NMKTOOL tự nạp (vòng % logo NMKTOOL) và Ribbon tự hiện." data-en="Reopen CAD — NMKTOOL loads automatically (NMKTOOL logo progress ring) and the Ribbon appears.">Mở lại CAD — NMKTOOL tự nạp (vòng % logo NMKTOOL) và Ribbon tự hiện.</div>
+            </div>
+            <div class="install-step">
+              <div class="install-step-num">4</div>
+              <div class="install-step-text" data-vi="Gõ NMK hoặc NMKTOOL → vào tab BẢN QUYỀN (NMKLIC), dán key đã nhận và bấm KÍCH HOẠT." data-en="Type NMK or NMKTOOL → open the LICENSE tab (NMKLIC), paste your key and click ACTIVATE.">Gõ NMK hoặc NMKTOOL → vào tab BẢN QUYỀN (NMKLIC), dán key đã nhận và bấm KÍCH HOẠT.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FAQ SECTION
+       ============================================ -->
+  <section class="faq section" id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">
+          <span>❓</span>
+          <span data-vi="Câu hỏi thường gặp" data-en="FAQ">Câu hỏi thường gặp</span>
+        </span>
+        <h2 class="section-title" data-vi="Giải đáp thắc mắc" data-en="Frequently Asked Questions">Giải đáp thắc mắc</h2>
+      </div>
+
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q1">
+            <span data-vi="NMKTOOL hỗ trợ những phiên bản CAD nào?" data-en="Which CAD versions does NMKTOOL support?">NMKTOOL hỗ trợ những phiên bản CAD nào?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content" data-vi="NMKTOOL hỗ trợ AutoCAD 2018–2027 và ZWCAD 2026. AutoCAD 2018–2024 dùng .NET 4.8, AutoCAD 2025–2026 dùng .NET 8.0, AutoCAD 2027 dùng .NET 10; ZWCAD 2026 dùng .NET 4.8. Có bộ cài riêng cho AutoCAD và ZWCAD 2026, kèm thư viện block chuẩn KHOAISO.dwg." data-en="NMKTOOL supports AutoCAD 2018–2027 and ZWCAD 2026. AutoCAD 2018–2024 uses .NET 4.8, AutoCAD 2025–2026 uses .NET 8.0, AutoCAD 2027 uses .NET 10; ZWCAD 2026 uses .NET 4.8. Separate installers are provided for AutoCAD and ZWCAD 2026, with the standard KHOAISO.dwg block library.">NMKTOOL hỗ trợ AutoCAD 2018–2027 và ZWCAD 2026. AutoCAD 2018–2024 dùng .NET 4.8, AutoCAD 2025–2026 dùng .NET 8.0, AutoCAD 2027 dùng .NET 10; ZWCAD 2026 dùng .NET 4.8. Có bộ cài riêng cho AutoCAD và ZWCAD 2026, kèm thư viện block chuẩn KHOAISO.dwg.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q2">
+            <span data-vi="Bản quyền hoạt động như thế nào?" data-en="How does licensing work?">Bản quyền hoạt động như thế nào?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content" data-vi="Key được gắn theo Mã máy (HID) của máy tính. NMKTOOL có 8 nhóm key theo phân hệ (VKWEDGE, VKRINGLOCK, VKBEAM, VKCOTVACH, VKMONG, VKNHOM, VKGIAOH, VKKATA) và key trọn bộ NMK2ALL mở khóa toàn bộ 11 tab. Mở tab BẢN QUYỀN (NMKLIC) để COPY Mã máy, dán key vào ô NHẬP KEY KÍCH HOẠT rồi bấm KÍCH HOẠT." data-en="Keys are bound to your computer's Machine ID (HID). NMKTOOL offers 8 module key groups (VKWEDGE, VKRINGLOCK, VKBEAM, VKCOTVACH, VKMONG, VKNHOM, VKGIAOH, VKKATA) and the NMK2ALL master key that unlocks all 11 tabs. Open the LICENSE tab (NMKLIC), COPY your Machine ID, paste the key into the ACTIVATION KEY box and click ACTIVATE.">Key được gắn theo Mã máy (HID) của máy tính. NMKTOOL có 8 nhóm key theo phân hệ (VKWEDGE, VKRINGLOCK, VKBEAM, VKCOTVACH, VKMONG, VKNHOM, VKGIAOH, VKKATA) và key trọn bộ NMK2ALL mở khóa toàn bộ 11 tab. Mở tab BẢN QUYỀN (NMKLIC) để COPY Mã máy, dán key vào ô NHẬP KEY KÍCH HOẠT rồi bấm KÍCH HOẠT.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q3">
+            <span data-vi="Plugin có tự động cập nhật không?" data-en="Does the plugin update itself?">Plugin có tự động cập nhật không?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content" data-vi="Có. Vào tab BẢN QUYỀN (NMKLIC) → bấm KIỂM TRA CẬP NHẬT để tải bản phát hành mới, hoặc tải bộ cài trên GitHub Releases. Hãy đóng hết CAD trước khi chạy bộ cài mới; bộ cài tự sao lưu bản cũ vào thư mục Backups và giữ nguyên key, thông số đã lưu." data-en="Yes. Go to the LICENSE tab (NMKLIC) → click CHECK FOR UPDATES to fetch the latest release, or download the installer from GitHub Releases. Close all CAD windows before running the new installer; it backs up the previous version to the Backups folder and keeps your keys and saved settings.">Có. Vào tab BẢN QUYỀN (NMKLIC) → bấm KIỂM TRA CẬP NHẬT để tải bản phát hành mới, hoặc tải bộ cài trên GitHub Releases. Hãy đóng hết CAD trước khi chạy bộ cài mới; bộ cài tự sao lưu bản cũ vào thư mục Backups và giữ nguyên key, thông số đã lưu.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q4">
+            <span data-vi="NMKTOOL hỗ trợ những hệ giàn giáo và cốp pha nào?" data-en="Which scaffolding and formwork systems are supported?">NMKTOOL hỗ trợ những hệ giàn giáo và cốp pha nào?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content" data-vi="Giàn giáo Ringlock, Giáo nêm, Giáo H &amp; Bao che (khung H, dầm I, lưới hứng rơi); cốp pha dầm, cột/vách, cốp pha móng, cốp pha nhôm cột/vách và sàn/dầm; KATA+ vẽ mặt bằng kết cấu và tab Phụ trợ. Tất cả dùng chung bảng khối lượng và trình xem 3D Web, số liệu 2D – BOM – 3D luôn khớp nhau." data-en="Ringlock, Wedge and H-Frame scaffolding plus facade protection (H-frames, I-beams, safety nets); beam, column/wall, pile-cap and aluminium (column/wall and slab/beam) formwork; KATA+ structural plans and a Utilities tab. All share one bill of materials and 3D Web viewer, with 2D – BOM – 3D figures always in sync.">Giàn giáo Ringlock, Giáo nêm, Giáo H &amp; Bao che (khung H, dầm I, lưới hứng rơi); cốp pha dầm, cột/vách, cốp pha móng, cốp pha nhôm cột/vách và sàn/dầm; KATA+ vẽ mặt bằng kết cấu và tab Phụ trợ. Tất cả dùng chung bảng khối lượng và trình xem 3D Web, số liệu 2D – BOM – 3D luôn khớp nhau.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q5">
+            <span data-vi="Có thể chia sẻ mô hình 3D cho người không cài CAD không?" data-en="Can I share 3D models with people who do not have CAD?">Có thể chia sẻ mô hình 3D cho người không cài CAD không?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content" data-vi="Được. Trong cửa sổ Xem 3D, bấm xuất file .html để tạo một trang web 3D độc lập (nhúng sẵn mô hình và logo), gửi cho chủ đầu tư hoặc chỉ huy trưởng mở trực tiếp bằng trình duyệt. Bảng khối lượng có thể chèn vào CAD, xuất file Excel .xlsx hoặc đổ thẳng vào file Excel đang mở." data-en="Yes. In the 3D Viewer, export an .html file to create a standalone 3D web page (model and logo embedded) that clients or site managers can open directly in a browser. Bills of materials can be inserted into CAD, exported to .xlsx or pasted into an open Excel file.">Được. Trong cửa sổ Xem 3D, bấm xuất file .html để tạo một trang web 3D độc lập (nhúng sẵn mô hình và logo), gửi cho chủ đầu tư hoặc chỉ huy trưởng mở trực tiếp bằng trình duyệt. Bảng khối lượng có thể chèn vào CAD, xuất file Excel .xlsx hoặc đổ thẳng vào file Excel đang mở.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q6">
+            <span data-vi="Tôi đổi máy thì key có dùng tiếp được không?" data-en="Can I keep using my key on a new computer?">Tôi đổi máy thì key có dùng tiếp được không?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content" data-vi="Key gắn với Mã máy (HID) nên khi đổi máy bạn hãy liên hệ Zalo 0393.879.333 (Nguyễn Việt Khoa) để được cấp key mới cho máy mới. Gửi kèm Mã máy và Mã phần cứng trong tab BẢN QUYỀN để được hỗ trợ nhanh nhất." data-en="Keys are bound to the Machine ID (HID), so when you change computers contact Zalo 0393.879.333 (Nguyễn Việt Khoa) to get a new key for the new machine. Send both the Machine ID and Hardware ID shown in the LICENSE tab for the fastest support.">Key gắn với Mã máy (HID) nên khi đổi máy bạn hãy liên hệ Zalo 0393.879.333 (Nguyễn Việt Khoa) để được cấp key mới cho máy mới. Gửi kèm Mã máy và Mã phần cứng trong tab BẢN QUYỀN để được hỗ trợ nhanh nhất.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q7">
+            <span data-vi="Làm sao để nhận báo giá và key kích hoạt?" data-en="How do I get a quote and an activation key?">Làm sao để nhận báo giá và key kích hoạt?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content" data-vi="Liên hệ trực tiếp Zalo 0393.879.333 để được báo giá theo phân hệ hoặc trọn bộ NMK2ALL. Sau đó mở tab BẢN QUYỀN (NMKLIC), COPY Mã máy (HID) gửi qua Zalo và nhận key kích hoạt. Bạn cũng có thể tải bộ cài mới nhất trên GitHub Releases để dùng thử giao diện và tính năng trước khi kích hoạt." data-en="Contact Zalo 0393.879.333 for a quote per module or for the full NMK2ALL suite. Then open the LICENSE tab (NMKLIC), COPY your Machine ID (HID), send it via Zalo and receive your activation key. You can also download the latest installer from GitHub Releases to explore the interface and features before activating.">Liên hệ trực tiếp Zalo 0393.879.333 để được báo giá theo phân hệ hoặc trọn bộ NMK2ALL. Sau đó mở tab BẢN QUYỀN (NMKLIC), COPY Mã máy (HID) gửi qua Zalo và nhận key kích hoạt. Bạn cũng có thể tải bộ cài mới nhất trên GitHub Releases để dùng thử giao diện và tính năng trước khi kích hoạt.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CUSTOM SERVICE SECTION
+       ============================================ -->
+  <section class="custom-service section" id="custom-service">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">
+          <span>🛠️</span>
+          <span data-vi="Dịch vụ riêng" data-en="Custom Service">Dịch vụ riêng</span>
+        </span>
+        <h2 class="section-title" data-vi="Viết LSP &amp; Tools theo yêu cầu" data-en="Custom LSP &amp; Tools Development">Viết LSP &amp; Tools theo yêu cầu</h2>
+        <p class="section-subtitle" data-vi="Ngoài NMKTOOL, nhận viết AutoLISP (LSP), plugin C# và công cụ riêng theo quy trình của đội ngũ bạn — trên AutoCAD, ZWCAD và Excel." data-en="Beyond NMKTOOL, we develop custom AutoLISP (LSP), C# plugins and standalone tools tailored to your team's workflow — on AutoCAD, ZWCAD and Excel.">Ngoài NMKTOOL, nhận viết AutoLISP (LSP), plugin C# và công cụ riêng theo quy trình của đội ngũ bạn — trên AutoCAD, ZWCAD và Excel.</p>
+      </div>
+
+      <div class="service-grid reveal">
+        <div class="service-card" data-accent="orange">
+          <div class="service-icon">📝</div>
+          <h3 data-vi="Viết AutoLISP (LSP)" data-en="AutoLISP Development">Viết AutoLISP (LSP)</h3>
+          <p data-vi="Tự động hóa các thao tác lặp lại trên AutoCAD / ZWCAD bằng LSP. Phù hợp cho công việc từ đơn giản đến trung bình, triển khai nhanh." data-en="Automate repetitive AutoCAD / ZWCAD operations with LSP. Suitable for simple to medium tasks, with fast deployment.">Tự động hóa các thao tác lặp lại trên AutoCAD / ZWCAD bằng LSP. Phù hợp cho công việc từ đơn giản đến trung bình, triển khai nhanh.</p>
+          <ul class="service-features">
+            <li data-vi="✓ Tự động vẽ, chỉnh sửa bản vẽ" data-en="✓ Auto drawing &amp; editing">✓ Tự động vẽ, chỉnh sửa bản vẽ</li>
+            <li data-vi="✓ Xử lý text, block, layer hàng loạt" data-en="✓ Batch text, block, layer processing">✓ Xử lý text, block, layer hàng loạt</li>
+            <li data-vi="✓ Tính toán, thống kê tự động" data-en="✓ Auto calculation &amp; statistics">✓ Tính toán, thống kê tự động</li>
+          </ul>
+        </div>
+
+        <div class="service-card" data-accent="purple">
+          <div class="service-icon">⚙️</div>
+          <h3 data-vi="Plugin C# cho AutoCAD &amp; ZWCAD" data-en="C# Plugins for AutoCAD &amp; ZWCAD">Plugin C# cho AutoCAD &amp; ZWCAD</h3>
+          <p data-vi="Phát triển plugin chuyên sâu bằng C# với giao diện WPF hiện đại. Hỗ trợ xử lý phức tạp, kết nối dữ liệu và xuất báo cáo." data-en="Advanced C# plugin development with a modern WPF interface. Complex processing, data connections and report exports.">Phát triển plugin chuyên sâu bằng C# với giao diện WPF hiện đại. Hỗ trợ xử lý phức tạp, kết nối dữ liệu và xuất báo cáo.</p>
+          <ul class="service-features">
+            <li data-vi="✓ Giao diện WPF / WinForms chuyên nghiệp" data-en="✓ Professional WPF / WinForms UI">✓ Giao diện WPF / WinForms chuyên nghiệp</li>
+            <li data-vi="✓ Xuất Excel, kết nối cơ sở dữ liệu" data-en="✓ Excel export, database integration">✓ Xuất Excel, kết nối cơ sở dữ liệu</li>
+            <li data-vi="✓ Hỗ trợ AutoCAD 2018–2027 &amp; ZWCAD 2026" data-en="✓ AutoCAD 2018–2027 &amp; ZWCAD 2026 support">✓ Hỗ trợ AutoCAD 2018–2027 &amp; ZWCAD 2026</li>
+          </ul>
+        </div>
+
+        <div class="service-card" data-accent="gradient">
+          <div class="service-icon">📀</div>
+          <h3 data-vi="Tools riêng lẻ" data-en="Standalone Tools">Tools riêng lẻ</h3>
+          <p data-vi="Xây dựng công cụ độc lập (Excel macro, phần mềm Windows) phục vụ quy trình làm việc riêng của đội ngũ bạn." data-en="Build standalone tools (Excel macros, Windows apps) for your team's specific workflows.">Xây dựng công cụ độc lập (Excel macro, phần mềm Windows) phục vụ quy trình làm việc riêng của đội ngũ bạn.</p>
+          <ul class="service-features">
+            <li data-vi="✓ Excel VBA / Macro tự động" data-en="✓ Excel VBA / Macro automation">✓ Excel VBA / Macro tự động</li>
+            <li data-vi="✓ Ứng dụng Windows Forms / WPF" data-en="✓ Windows Forms / WPF apps">✓ Ứng dụng Windows Forms / WPF</li>
+            <li data-vi="✓ Tư vấn giải pháp kỹ thuật" data-en="✓ Technical solution consulting">✓ Tư vấn giải pháp kỹ thuật</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-cta reveal">
+        <p data-vi="📞 Liên hệ Zalo để trao đổi yêu cầu và báo giá cụ thể:" data-en="📞 Contact via Zalo to discuss your requirements and get a quote:">📞 Liên hệ Zalo để trao đổi yêu cầu và báo giá cụ thể:</p>
+        <a href="https://zalo.me/0393879333" target="_blank" rel="noopener" class="btn btn-primary">
+          <span>💬</span>
+          <span data-vi="Chat Zalo: 0393.879.333" data-en="Chat Zalo: 0393.879.333">Chat Zalo: 0393.879.333</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CTA SECTION
+       ============================================ -->
+  <section class="cta-section section" id="cta">
+    <div class="container">
+      <div class="cta-box reveal">
+        <h2 class="cta-title">
+          <span data-vi="Sẵn sàng tăng tốc" data-en="Ready to">Sẵn sàng tăng tốc</span>
+          <span class="text-gradient" data-vi=" công việc?" data-en=" boost productivity?"> công việc?</span>
+        </h2>
+        <p class="cta-subtitle" data-vi="Tải NMKTOOL bản mới nhất từ GitHub hoặc liên hệ Zalo 0393.879.333 để nhận báo giá và key kích hoạt." data-en="Download the latest NMKTOOL from GitHub or contact Zalo 0393.879.333 for pricing and your activation key.">Tải NMKTOOL bản mới nhất từ GitHub hoặc liên hệ Zalo 0393.879.333 để nhận báo giá và key kích hoạt.</p>
+        <div class="cta-buttons">
+          <a href="https://github.com/vietkhoa3030-byte/nmktool-release/releases/latest" target="_blank" rel="noopener" data-release-link class="btn btn-primary">
+            <span>⬇</span>
+            <span data-vi="Tải từ GitHub" data-en="Download from GitHub">Tải từ GitHub</span>
+          </a>
+          <a href="#pricing" class="btn btn-secondary">
+            <span>💰</span>
+            <span data-vi="Xem báo giá" data-en="View Pricing">Xem báo giá</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <div class="nav-logo-icon"><img src="images/logo-nav.png" alt="NMKTOOL" /></div>
+            <span class="nav-logo-text">NMKTOOL</span>
+          </a>
+          <p data-vi="Bộ công cụ bản vẽ biện pháp thi công &amp; kết cấu CAD: KATA+, giàn giáo, cốp pha, 3D Web và khối lượng. Phát triển bởi kỹ sư Nguyễn Việt Khoa." data-en="Construction planning &amp; structural CAD toolkit: KATA+, scaffolding, formwork, 3D Web and bills of materials. Developed by engineer Nguyễn Việt Khoa.">Bộ công cụ bản vẽ biện pháp thi công &amp; kết cấu CAD: KATA+, giàn giáo, cốp pha, 3D Web và khối lượng. Phát triển bởi kỹ sư Nguyễn Việt Khoa.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-vi="Sản phẩm" data-en="Product">Sản phẩm</h4>
+          <a href="#features" data-vi="Tính năng" data-en="Features">Tính năng</a>
+          <a href="#commands" data-vi="Bảng lệnh" data-en="Commands">Bảng lệnh</a>
+          <a href="#pricing" data-vi="Báo giá" data-en="Pricing">Báo giá</a>
+          <a href="#compatibility" data-vi="Tương thích" data-en="Compatibility">Tương thích</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-vi="Hỗ trợ" data-en="Support">Hỗ trợ</h4>
+          <a href="#faq" data-vi="FAQ" data-en="FAQ">FAQ</a>
+          <a href="#custom-service" data-vi="Dịch vụ riêng" data-en="Custom Service">Dịch vụ riêng</a>
+          <a href="https://github.com/vietkhoa3030-byte/nmktool-release/releases" target="_blank" rel="noopener" data-vi="Changelog" data-en="Changelog">Changelog</a>
+          <a href="#faq" data-vi="Kích hoạt bản quyền" data-en="License Activation">Kích hoạt bản quyền</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-vi="Liên hệ" data-en="Contact">Liên hệ</h4>
+          <a href="tel:0393879333" data-vi="📞 0393.879.333" data-en="📞 0393.879.333">📞 0393.879.333</a>
+          <a href="https://zalo.me/0393879333" target="_blank" rel="noopener" data-vi="💬 Zalo: 0393.879.333" data-en="💬 Zalo: 0393.879.333">💬 Zalo: 0393.879.333</a>
+          <a href="https://github.com/vietkhoa3030-byte" target="_blank" rel="noopener">🔗 GitHub</a>
+          <a href="https://github.com/vietkhoa3030-byte/nmktool-release/releases" target="_blank" rel="noopener" data-vi="📦 GitHub Releases" data-en="📦 GitHub Releases">📦 GitHub Releases</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2024-2026 NMKTOOL. <span data-vi="Bản quyền thuộc Nguyễn Việt Khoa." data-en="All rights reserved by Nguyễn Việt Khoa.">Bản quyền thuộc Nguyễn Việt Khoa.</span></span>
+        <div class="footer-socials">
+          <a href="https://github.com/vietkhoa3030-byte" target="_blank" rel="noopener" class="footer-social" aria-label="GitHub">
+            <span>🔗</span>
+          </a>
+          <a href="tel:0393879333" class="footer-social" aria-label="Phone">
+            <span>📞</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       CONTACT / ACTIVATION MODAL
+       ============================================ -->
+  <div class="reg-modal-overlay" id="regModalOverlay" onclick="closeRegModal(event)">
+    <div class="reg-modal" onclick="event.stopPropagation()">
+      <button class="reg-modal-close" onclick="closeRegModal()" aria-label="Đóng">&times;</button>
+
+      <div class="reg-modal-header">
+        <div class="reg-modal-icon">🔑</div>
+        <h3 data-vi="Nhận báo giá &amp; kích hoạt" data-en="Get a Quote &amp; Activate">Nhận báo giá &amp; kích hoạt</h3>
+        <p id="regPlanDesc" data-vi="Trọn bộ NMK2ALL — 11 tab" data-en="NMK2ALL Full Suite — 11 tabs">Trọn bộ NMK2ALL — 11 tab</p>
+      </div>
+
+      <div class="reg-steps">
+        <div class="reg-step">
+          <span class="reg-step-num">1</span>
+          <span data-vi="Mở CAD, gõ NMK (hoặc NMKTOOL) rồi vào tab BẢN QUYỀN — NMKLIC." data-en="Open CAD, type NMK (or NMKTOOL) and go to the LICENSE tab — NMKLIC.">Mở CAD, gõ NMK (hoặc NMKTOOL) rồi vào tab BẢN QUYỀN — NMKLIC.</span>
+        </div>
+        <div class="reg-step">
+          <span class="reg-step-num">2</span>
+          <span data-vi="Bấm COPY để lấy Mã máy (HID) và gửi qua Zalo 0393.879.333 để nhận báo giá &amp; key." data-en="Click COPY to get your Machine ID (HID) and send it via Zalo 0393.879.333 for a quote &amp; key.">Bấm COPY để lấy Mã máy (HID) và gửi qua Zalo 0393.879.333 để nhận báo giá &amp; key.</span>
+        </div>
+        <div class="reg-step">
+          <span class="reg-step-num">3</span>
+          <span data-vi="Dán key vào ô NHẬP KEY KÍCH HOẠT rồi bấm KÍCH HOẠT — các phân hệ được mở sẽ chuyển xanh." data-en="Paste the key into the ACTIVATION KEY box and click ACTIVATE — unlocked modules turn green.">Dán key vào ô NHẬP KEY KÍCH HOẠT rồi bấm KÍCH HOẠT — các phân hệ được mở sẽ chuyển xanh.</span>
+        </div>
+      </div>
+
+      <div class="reg-payment-info">
+        <p class="reg-contact-line" data-vi="Liên hệ trực tiếp tác giả: Nguyễn Việt Khoa" data-en="Contact the author directly: Nguyễn Việt Khoa">Liên hệ trực tiếp tác giả: Nguyễn Việt Khoa</p>
+        <p class="reg-contact-phone">Zalo / Điện thoại: <strong>0393.879.333</strong></p>
+      </div>
+
+      <div class="reg-actions">
+        <a href="https://zalo.me/0393879333" target="_blank" rel="noopener" class="btn btn-primary">
+          <span data-vi="💬 Mở Zalo 0393.879.333" data-en="💬 Open Zalo 0393.879.333">💬 Mở Zalo 0393.879.333</span>
+        </a>
+        <a id="dlAutoCad" href="https://github.com/vietkhoa3030-byte/nmktool-release/releases/latest" target="_blank" rel="noopener" class="btn btn-secondary">
+          <span data-vi="⬇ Bộ cài AutoCAD (bản mới nhất)" data-en="⬇ AutoCAD installer (latest)">⬇ Bộ cài AutoCAD (bản mới nhất)</span>
+        </a>
+        <a id="dlZwcad" href="https://github.com/vietkhoa3030-byte/nmktool-release/releases/latest" target="_blank" rel="noopener" class="btn btn-secondary">
+          <span data-vi="⬇ Bộ cài ZWCAD 2026 (bản mới nhất)" data-en="⬇ ZWCAD 2026 installer (latest)">⬇ Bộ cài ZWCAD 2026 (bản mới nhất)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
