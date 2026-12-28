@@ -1,5 +1,5 @@
 /* ============================================
-   NMKTOOL - Landing Page Scripts
+   NVKTOOL - Landing Page Scripts
    ============================================ */
 
 // ============================================
@@ -11,12 +11,11 @@ const NMK_CONTACT = {
   zalo: 'https://zalo.me/0393879333',
   tiktok: 'https://www.tiktok.com/@GIAITRIVK',
   youtube: 'https://www.youtube.com/watch?v=AN4DVih572s',
-  repo: 'https://github.com/vietkhoa3030-byte/nmktool-release',
-  latestApi: 'https://api.github.com/repos/vietkhoa3030-byte/nmktool-release/releases/latest'
+  repo: 'https://github.com/vietkhoa3030-byte/nmktool-release'
 };
 
 // ============================================
-// COMMANDS DATA (lệnh thực tế của NMKTOOL)
+// COMMANDS DATA (lệnh thực tế; không ghi tool = NMKTOOL)
 // ============================================
 const commandsData = [
   // ---- KATA+ (Vẽ MBKC) ----
@@ -103,7 +102,59 @@ const commandsData = [
   { cmd: 'NMKSCAF3DEXPORT', vi: 'Xuất mô hình 3D giàn giáo ra file DWG', en: 'Export the 3D scaffolding model into the DWG', group: 'hethong', groupVi: 'Hệ thống & 3D', groupEn: 'System & 3D', color: '#94a3b8' },
   { cmd: 'NMKSCAF3DISO', vi: 'Chuyển góc nhìn mô hình 3D về ISO', en: 'Switch the 3D model view to ISO', group: 'hethong', groupVi: 'Hệ thống & 3D', groupEn: 'System & 3D', color: '#94a3b8' },
   { cmd: 'NMKSCAF3DBOM', vi: 'Chèn bảng khối lượng của mô hình 3D vào CAD', en: 'Insert the 3D model bill of materials into CAD', group: 'hethong', groupVi: 'Hệ thống & 3D', groupEn: 'System & 3D', color: '#94a3b8' },
-  { cmd: 'NMKSCAF3DXOA', vi: 'Xóa mô hình 3D đã xuất trong bản vẽ', en: 'Delete previously exported 3D models from the drawing', group: 'hethong', groupVi: 'Hệ thống & 3D', groupEn: 'System & 3D', color: '#94a3b8' }
+  { cmd: 'NMKSCAF3DXOA', vi: 'Xóa mô hình 3D đã xuất trong bản vẽ', en: 'Delete previously exported 3D models from the drawing', group: 'hethong', groupVi: 'Hệ thống & 3D', groupEn: 'System & 3D', color: '#94a3b8' },
+
+  // ---- NADTOOL ----
+  { cmd: 'NAD', vi: 'Bật / tắt bảng NADTOOL', en: 'Toggle the NADTOOL palette', tool: 'nad', group: 'nad-h', groupVi: 'Hệ thống', groupEn: 'System', color: '#64748b' },
+  { cmd: 'VDD', vi: 'Mở bảng NADTOOL', en: 'Open the NADTOOL palette', tool: 'nad', group: 'nad-h', groupVi: 'Hệ thống', groupEn: 'System', color: '#64748b' },
+  { cmd: 'VDDMB', vi: 'Quét vẽ mặt bằng các hố đào', en: 'Draw plans of the selected pits', tool: 'nad', group: 'nad-d', groupVi: 'Đào đất', groupEn: 'Excavation', color: '#b45309' },
+  { cmd: 'VDDMC', vi: 'Mặt cắt hố đào qua 2 điểm', en: 'Pit section through 2 points', tool: 'nad', group: 'nad-d', groupVi: 'Đào đất', groupEn: 'Excavation', color: '#b45309' },
+  { cmd: 'VDDPHOI', vi: 'Phối toàn bộ hố đào đã gán trong vùng quét', en: 'Merge all assigned pits in the picked area', tool: 'nad', group: 'nad-d', groupVi: 'Đào đất', groupEn: 'Excavation', color: '#b45309' },
+  { cmd: 'VDDTS', vi: 'Xem lại thông số đã gán cho từng hố', en: 'Review the parameters assigned to each pit', tool: 'nad', group: 'nad-d', groupVi: 'Đào đất', groupEn: 'Excavation', color: '#b45309' },
+  { cmd: 'VDDTUONGVAY', vi: 'Vẽ tường vây, xem trước theo chuột', en: 'Draw diaphragm walls with live preview', tool: 'nad', group: 'nad-d', groupVi: 'Đào đất', groupEn: 'Excavation', color: '#b45309' },
+  { cmd: 'VDDLARSEN', vi: 'Vẽ cừ Larsen theo chuột hoặc theo tuyến có sẵn', en: 'Draw Larsen sheet piles freehand or along a line', tool: 'nad', group: 'nad-d', groupVi: 'Đào đất', groupEn: 'Excavation', color: '#b45309' },
+  { cmd: 'VDDCULE', vi: 'Chèn một cây cừ lẻ vào giữa hai cây', en: 'Insert a single pile between two piles', tool: 'nad', group: 'nad-d', groupVi: 'Đào đất', groupEn: 'Excavation', color: '#b45309' },
+  { cmd: 'VDDKL', vi: 'Khối lượng đào: bảng CAD hoặc Excel', en: 'Excavation quantities: CAD table or Excel', tool: 'nad', group: 'nad-d', groupVi: 'Đào đất', groupEn: 'Excavation', color: '#b45309' },
+  { cmd: 'VDD3D', vi: 'Xem 3D hố đào, xuất file HTML', en: 'View the pit in 3D, export to HTML', tool: 'nad', group: 'nad-d', groupVi: 'Đào đất', groupEn: 'Excavation', color: '#b45309' },
+  { cmd: 'VDDSH', vi: 'Mở tab Shoring', en: 'Open the Shoring tab', tool: 'nad', group: 'nad-s', groupVi: 'Shoring', groupEn: 'Shoring', color: '#227CF0' },
+  { cmd: 'VDDSHDAM', vi: 'Dầm biên đơn (dầm đôi: VDDSHDAMDOI)', en: 'Single waler (double: VDDSHDAMDOI)', tool: 'nad', group: 'nad-s', groupVi: 'Shoring', groupEn: 'Shoring', color: '#227CF0' },
+  { cmd: 'VDDSHCHONG', vi: 'Thanh chống ngang', en: 'Horizontal strut', tool: 'nad', group: 'nad-s', groupVi: 'Shoring', groupEn: 'Shoring', color: '#227CF0' },
+  { cmd: 'VDDSHGOC', vi: 'Chống chéo góc', en: 'Corner brace', tool: 'nad', group: 'nad-s', groupVi: 'Shoring', groupEn: 'Shoring', color: '#227CF0' },
+  { cmd: 'VDDSHCHEO', vi: 'Chống chéo qua 2 điểm', en: 'Diagonal brace through 2 points', tool: 'nad', group: 'nad-s', groupVi: 'Shoring', groupEn: 'Shoring', color: '#227CF0' },
+  { cmd: 'VDDSHGIAO', vi: 'Thanh H giao, nhô thụt hai đầu', en: 'Crossing H member with end offsets', tool: 'nad', group: 'nad-s', groupVi: 'Shoring', groupEn: 'Shoring', color: '#227CF0' },
+  { cmd: 'VDDSHTHANH', vi: 'Thanh H rời', en: 'Standalone H member', tool: 'nad', group: 'nad-s', groupVi: 'Shoring', groupEn: 'Shoring', color: '#227CF0' },
+  { cmd: 'VDDSHDAUBO', vi: 'Đầu bò 45° rời (đầu bò ABC: VDDSHABC)', en: 'Standalone 45° end piece (ABC type: VDDSHABC)', tool: 'nad', group: 'nad-s', groupVi: 'Shoring', groupEn: 'Shoring', color: '#227CF0' },
+  { cmd: 'VDDSHKICH', vi: 'Kích thủy lực, tự tách thanh chống', en: 'Hydraulic jack, splits the strut automatically', tool: 'nad', group: 'nad-s', groupVi: 'Shoring', groupEn: 'Shoring', color: '#227CF0' },
+  { cmd: 'VDDSHKP', vi: 'Kingpost', en: 'Kingpost', tool: 'nad', group: 'nad-s', groupVi: 'Shoring', groupEn: 'Shoring', color: '#227CF0' },
+  { cmd: 'VDDSHCHAN', vi: 'Chặn góc 500×400', en: 'Corner stop 500×400', tool: 'nad', group: 'nad-s', groupVi: 'Shoring', groupEn: 'Shoring', color: '#227CF0' },
+  { cmd: 'VDDSHNHAN', vi: 'Cập nhật nhãn và hatch', en: 'Refresh labels and hatches', tool: 'nad', group: 'nad-s', groupVi: 'Shoring', groupEn: 'Shoring', color: '#227CF0' },
+
+  // ---- VKHT TOOL ----
+  { cmd: 'VKHT', vi: 'Mở bảng Tường xây', en: 'Open the Masonry palette', tool: 'vkht', group: 'vkht-h', groupVi: 'Hệ thống', groupEn: 'System', color: '#64748b' },
+  { cmd: 'VBU', vi: 'Mở bảng Tiện ích', en: 'Open the Utilities palette', tool: 'vkht', group: 'vkht-h', groupVi: 'Hệ thống', groupEn: 'System', color: '#64748b' },
+  { cmd: 'VBTUONG', vi: 'Vẽ tường theo chuột hoặc theo line, polyline có sẵn', en: 'Draw walls freehand or from lines and polylines', tool: 'vkht', group: 'vkht-t', groupVi: 'Tường & cửa', groupEn: 'Walls & openings', color: '#7C52E6' },
+  { cmd: 'VBCHUYENTUONG', vi: 'Chuyển nét có sẵn thành tường', en: 'Convert existing lines to walls', tool: 'vkht', group: 'vkht-t', groupVi: 'Tường & cửa', groupEn: 'Walls & openings', color: '#7C52E6' },
+  { cmd: 'VBTHUHOI', vi: 'Tường thu hồi', en: 'Gable wall', tool: 'vkht', group: 'vkht-t', groupVi: 'Tường & cửa', groupEn: 'Walls & openings', color: '#7C52E6' },
+  { cmd: 'VBTUONGSUA', vi: 'Sửa chiều dày, chiều cao, cao độ chân, mã tường', en: 'Edit wall thickness, height, base level and code', tool: 'vkht', group: 'vkht-t', groupVi: 'Tường & cửa', groupEn: 'Walls & openings', color: '#7C52E6' },
+  { cmd: 'VBTRAT', vi: 'Vẽ hoặc bỏ lớp trát hai mặt tường', en: 'Add or remove plaster on both faces', tool: 'vkht', group: 'vkht-t', groupVi: 'Tường & cửa', groupEn: 'Walls & openings', color: '#7C52E6' },
+  { cmd: 'VBCUA', vi: 'Đặt cửa đi, cửa sổ, tự cắt lỗ tường', en: 'Place doors and windows, openings cut automatically', tool: 'vkht', group: 'vkht-t', groupVi: 'Tường & cửa', groupEn: 'Walls & openings', color: '#7C52E6' },
+  { cmd: 'VBCUASUA', vi: 'Đổi loại, kích thước, hướng mở cửa', en: 'Change opening type, size and swing', tool: 'vkht', group: 'vkht-t', groupVi: 'Tường & cửa', groupEn: 'Walls & openings', color: '#7C52E6' },
+  { cmd: 'VBBOTRU', vi: 'Bổ trụ tại điểm hoặc tự bố trí theo khoảng cách', en: 'Piers at a point or spaced automatically', tool: 'vkht', group: 'vkht-c', groupVi: 'Bổ trụ, lanh tô, giằng', groupEn: 'Piers, lintels, ties', color: '#227CF0' },
+  { cmd: 'VBLANHTO', vi: 'Lanh tô trên cửa', en: 'Lintels over openings', tool: 'vkht', group: 'vkht-c', groupVi: 'Bổ trụ, lanh tô, giằng', groupEn: 'Piers, lintels, ties', color: '#227CF0' },
+  { cmd: 'VBGIANG', vi: 'Giằng tường', en: 'Wall tie beams', tool: 'vkht', group: 'vkht-c', groupVi: 'Bổ trụ, lanh tô, giằng', groupEn: 'Piers, lintels, ties', color: '#227CF0' },
+  { cmd: 'VBTKTRU', vi: 'Thiết kế thép bổ trụ, vẽ mặt đứng, mặt cắt', en: 'Pier rebar design with elevation and section', tool: 'vkht', group: 'vkht-c', groupVi: 'Bổ trụ, lanh tô, giằng', groupEn: 'Piers, lintels, ties', color: '#227CF0' },
+  { cmd: 'VBTKLANHTO', vi: 'Thiết kế thép lanh tô, ô văng', en: 'Lintel and canopy rebar design', tool: 'vkht', group: 'vkht-c', groupVi: 'Bổ trụ, lanh tô, giằng', groupEn: 'Piers, lintels, ties', color: '#227CF0' },
+  { cmd: 'VBTKGIANG', vi: 'Thiết kế thép giằng tường', en: 'Tie beam rebar design', tool: 'vkht', group: 'vkht-c', groupVi: 'Bổ trụ, lanh tô, giằng', groupEn: 'Piers, lintels, ties', color: '#227CF0' },
+  { cmd: 'VBTAG', vi: 'Ghi nhãn tường, cửa, bổ trụ, lanh tô, giằng', en: 'Tag walls, openings, piers, lintels and tie beams', tool: 'vkht', group: 'vkht-b', groupVi: 'Bản vẽ', groupEn: 'Drawing', color: '#0e8f8a' },
+  { cmd: 'VBDIMTUONG', vi: 'Ghi kích thước tường, tự động cả mặt bằng', en: 'Dimension walls, whole plan at once', tool: 'vkht', group: 'vkht-b', groupVi: 'Bản vẽ', groupEn: 'Drawing', color: '#0e8f8a' },
+  { cmd: 'VBDIMCT', vi: 'Ghi kích thước riêng bổ trụ, giằng, chân cơ', en: 'Dimension piers, tie beams and wall bases', tool: 'vkht', group: 'vkht-b', groupVi: 'Bản vẽ', groupEn: 'Drawing', color: '#0e8f8a' },
+  { cmd: 'VBMATCAT', vi: 'Mặt cắt đứng qua tường', en: 'Vertical wall section', tool: 'vkht', group: 'vkht-b', groupVi: 'Bản vẽ', groupEn: 'Drawing', color: '#0e8f8a' },
+  { cmd: 'VBMATDUNG', vi: 'Mặt đứng tường', en: 'Wall elevation', tool: 'vkht', group: 'vkht-b', groupVi: 'Bản vẽ', groupEn: 'Drawing', color: '#0e8f8a' },
+  { cmd: 'VB3D', vi: 'Dựng khối 3D từ mặt bằng', en: 'Build 3D solids from the plan', tool: 'vkht', group: 'vkht-k', groupVi: 'Khối lượng & 3D', groupEn: 'Quantities & 3D', color: '#b45309' },
+  { cmd: 'VBGHEPTANG', vi: 'Ghép nhiều tầng thành một mô hình 3D', en: 'Stack floors into one 3D model', tool: 'vkht', group: 'vkht-k', groupVi: 'Khối lượng & 3D', groupEn: 'Quantities & 3D', color: '#b45309' },
+  { cmd: 'VBTHONGKE', vi: 'Thống kê cửa, bổ trụ, lanh tô, giằng', en: 'Schedule of openings, piers, lintels and tie beams', tool: 'vkht', group: 'vkht-k', groupVi: 'Khối lượng & 3D', groupEn: 'Quantities & 3D', color: '#b45309' },
+  { cmd: 'VBKLTUONG', vi: 'Khối lượng xây trát, Excel có công thức', en: 'Masonry and plaster quantities, Excel with formulas', tool: 'vkht', group: 'vkht-k', groupVi: 'Khối lượng & 3D', groupEn: 'Quantities & 3D', color: '#b45309' },
+  { cmd: 'VBKIEMTRA', vi: 'Rà lại dữ liệu tường, cửa, bổ trụ cả bản vẽ', en: 'Check wall, opening and pier data in the drawing', tool: 'vkht', group: 'vkht-h', groupVi: 'Hệ thống', groupEn: 'System', color: '#64748b' }
 ];
 
 // ============================================
@@ -263,50 +314,16 @@ function initParticles() {
 }
 
 // ============================================
-// COUNTER ANIMATION
-// ============================================
-function animateCounters() {
-  const counters = document.querySelectorAll('[data-count]');
-
-  counters.forEach(counter => {
-    const target = parseInt(counter.getAttribute('data-count'));
-    const suffix = counter.hasAttribute('data-suffix') ? counter.getAttribute('data-suffix') : '+';
-    const duration = 2000;
-    const start = 0;
-    const startTime = performance.now();
-
-    function updateCounter(currentTime) {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
-      // Easing
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(start + (target - start) * eased);
-
-      counter.textContent = current + suffix;
-
-      if (progress < 1) {
-        requestAnimationFrame(updateCounter);
-      }
-    }
-
-    requestAnimationFrame(updateCounter);
-  });
-}
-
-// ============================================
 // COMMAND TABLE
 // ============================================
-let currentFilter = 'all';
+let currentFilter = 'nmk';
 
-function renderCommands(filter = 'all') {
+function renderCommands(filter = 'nmk') {
   currentFilter = filter;
   const tbody = document.getElementById('commandsBody');
   if (!tbody) return;
 
-  const filtered = filter === 'all'
-    ? commandsData
-    : commandsData.filter(c => c.group === filter);
+  const filtered = commandsData.filter(c => (c.tool || 'nmk') === filter);
 
   tbody.innerHTML = filtered.map(cmd => `
     <tr data-group="${cmd.group}">
@@ -321,14 +338,44 @@ function renderCommands(filter = 'all') {
   `).join('');
 }
 
-// Tab click handler
+// Chọn bộ công cụ trong bảng lệnh
+function showCommands(tool) {
+  document.querySelectorAll('.cmd-tab').forEach(t => t.classList.toggle('active', t.dataset.filter === tool));
+  renderCommands(tool);
+  document.querySelector('.commands-table-wrapper').scrollTop = 0;
+}
+
 document.getElementById('commandTabs')?.addEventListener('click', (e) => {
-  if (e.target.classList.contains('cmd-tab')) {
-    document.querySelectorAll('.cmd-tab').forEach(t => t.classList.remove('active'));
-    e.target.classList.add('active');
-    renderCommands(e.target.getAttribute('data-filter'));
-  }
+  const tab = e.target.closest('.cmd-tab');
+  if (tab) showCommands(tab.dataset.filter);
 });
+
+document.querySelectorAll('[data-show-tool]').forEach(link => {
+  link.addEventListener('click', () => showCommands(link.dataset.showTool));
+});
+
+// Chọn bộ công cụ ở đầu trang
+function initToolSwitch() {
+  const chips = [...document.querySelectorAll('.tool-chip')];
+  const pick = chip => {
+    chips.forEach(c => {
+      c.classList.toggle('active', c === chip);
+      c.setAttribute('aria-selected', String(c === chip));
+      c.tabIndex = c === chip ? 0 : -1;
+    });
+    document.querySelectorAll('.tool-panel').forEach(p => p.classList.toggle('active', p.dataset.tool === chip.dataset.tool));
+  };
+  chips.forEach((chip, i) => {
+    chip.addEventListener('click', () => pick(chip));
+    chip.addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const next = chips[(i + step + chips.length) % chips.length];
+      pick(next);
+      next.focus();
+    });
+  });
+}
 
 // ============================================
 // FAQ ACCORDION
@@ -436,12 +483,11 @@ let currentPlan = 'all';
 const PLANS = {
   all: {
     vi: 'NMKTOOL 400.000đ / năm hoặc 900.000đ vĩnh viễn\nNADTOOL 400.000đ vĩnh viễn\nVKHT TOOL 400.000đ vĩnh viễn',
-    en: 'NMKTOOL 400,000đ / year or 900,000đ lifetime\nNADTOOL 400,000đ lifetime\nVKHT TOOL 400,000đ lifetime'
+    en: 'NMKTOOL 400.000đ / year or 900.000đ lifetime\nNADTOOL 400.000đ lifetime\nVKHT TOOL 400.000đ lifetime'
   },
-  'nmk-year': { cmd: 'NMK', vi: 'NMKTOOL · 1 năm · 400.000đ', en: 'NMKTOOL · 1 year · 400,000đ' },
-  'nmk-life': { cmd: 'NMK', vi: 'NMKTOOL · Vĩnh viễn · 900.000đ', en: 'NMKTOOL · Lifetime · 900,000đ' },
-  nad: { cmd: 'NAD', vi: 'NADTOOL · Vĩnh viễn · 400.000đ', en: 'NADTOOL · Lifetime · 400,000đ' },
-  vkht: { cmd: 'VKHT', vi: 'VKHT TOOL · Vĩnh viễn · 400.000đ', en: 'VKHT TOOL · Lifetime · 400,000đ' }
+  nmk: { cmd: 'NMK', vi: 'NMKTOOL · 400.000đ / 1 năm hoặc 900.000đ vĩnh viễn', en: 'NMKTOOL · 400.000đ / year or 900.000đ lifetime' },
+  nad: { cmd: 'NAD', vi: 'NADTOOL · Vĩnh viễn · 400.000đ', en: 'NADTOOL · Lifetime · 400.000đ' },
+  vkht: { cmd: 'VKHT', vi: 'VKHT TOOL · Vĩnh viễn · 400.000đ', en: 'VKHT TOOL · Lifetime · 400.000đ' }
 };
 
 function setBilingual(el, vi, en) {
@@ -483,41 +529,11 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ============================================
-// GITHUB LATEST RELEASE (version badge only)
-// Trang web KHÔNG đăng link tải bộ cài — mọi liên hệ qua Zalo.
-// ============================================
-async function loadLatestRelease() {
-  try {
-    const res = await fetch(NMK_CONTACT.latestApi, {
-      headers: { Accept: 'application/vnd.github+json' }
-    });
-    if (!res.ok) return;
-
-    const data = await res.json();
-    const tag = String(data.tag_name || '').trim().replace(/^v/i, '');
-    if (!tag) return;
-
-    // Update hero version badge
-    const badge = document.getElementById('versionBadge');
-    if (badge) {
-      const viText = `Phiên bản ${tag} — Mới nhất`;
-      const enText = `Version ${tag} — Latest`;
-      badge.setAttribute('data-vi', viText);
-      badge.setAttribute('data-en', enText);
-      badge.textContent = currentLang === 'vi' ? viText : enText;
-    }
-  } catch (err) {
-    // Offline hoặc bị giới hạn API: giữ nguyên phiên bản tĩnh trên trang
-  }
-}
-
-// ============================================
 // INITIALIZATION
 // ============================================
 document.addEventListener('DOMContentLoaded', () => {
   initParticles();
-  renderCommands('all');
+  renderCommands();
   initScrollReveal();
-  animateCounters();
-  loadLatestRelease();
+  initToolSwitch();
 });
