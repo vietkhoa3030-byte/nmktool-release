@@ -354,9 +354,15 @@ document.querySelectorAll('[data-show-tool]').forEach(link => {
   link.addEventListener('click', () => showCommands(link.dataset.showTool));
 });
 
-// Chọn bộ công cụ ở đầu trang
+const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Chọn bộ công cụ ở đầu trang. Tự đổi lần lượt cho tới khi người xem bấm hoặc xoay hình
 function initToolSwitch() {
   const chips = [...document.querySelectorAll('.tool-chip')];
+  const box = document.getElementById('toolChips');
+  const card = box?.closest('.hero-card');
+  if (!card) return;
+
   const pick = chip => {
     chips.forEach(c => {
       c.classList.toggle('active', c === chip);
@@ -364,16 +370,117 @@ function initToolSwitch() {
       c.tabIndex = c === chip ? 0 : -1;
     });
     document.querySelectorAll('.tool-panel').forEach(p => p.classList.toggle('active', p.dataset.tool === chip.dataset.tool));
+    document.dispatchEvent(new CustomEvent('nvk:tool', { detail: chip.dataset.tool }));
   };
+  const stop = () => box.classList.remove('auto');
+
   chips.forEach((chip, i) => {
-    chip.addEventListener('click', () => pick(chip));
+    chip.addEventListener('click', () => { stop(); pick(chip); });
     chip.addEventListener('keydown', e => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!step) return;
+      stop();
       const next = chips[(i + step + chips.length) % chips.length];
       pick(next);
       next.focus();
     });
+  });
+
+  document.addEventListener('nvk:used', stop);
+  if (calmMotion) return;
+  // Vạch chạy trên nút là đồng hồ: hết vạch thì sang tool kế tiếp
+  box.classList.add('auto');
+  box.addEventListener('animationend', e => {
+    if (e.animationName !== 'chip-run') return;
+    const at = chips.findIndex(c => c.classList.contains('active'));
+    pick(chips[(at + 1) % chips.length]);
+  });
+  const hold = { mouse: false, focus: false, away: false };
+  const sync = () => box.classList.toggle('hold', hold.mouse || hold.focus || hold.away);
+  card.addEventListener('pointerenter', e => { hold.mouse = e.pointerType === 'mouse'; sync(); });
+  card.addEventListener('pointerleave', () => { hold.mouse = false; sync(); });
+  card.addEventListener('focusin', e => { hold.focus = e.target.matches(':focus-visible'); sync(); });
+  card.addEventListener('focusout', () => { hold.focus = false; sync(); });
+  new IntersectionObserver(es => { hold.away = !es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.3 }).observe(card);
+}
+
+// ============================================
+// CLIP THAO TÁC: chỉ tải và chạy khi hiện trên màn hình
+// ============================================
+function initClips() {
+  const auto = !calmMotion && !navigator.connection?.saveData;
+  const play = v => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); };
+  document.querySelectorAll('.clip').forEach(clip => {
+    const video = clip.querySelector('video');
+    let chosen = false;
+    const mark = () => clip.classList.toggle('paused', video.paused);
+    video.addEventListener('play', mark);
+    video.addEventListener('pause', mark);
+    mark();
+    clip.querySelector('.clip-play').addEventListener('click', () => {
+      chosen = !video.paused;
+      if (video.paused) play(video); else video.pause();
+    });
+    new IntersectionObserver(es => {
+      const on = es[es.length - 1].isIntersecting;
+      if (!on) video.pause();
+      else if (auto && !chosen) play(video);
+    }, { threshold: 0.35 }).observe(video);
+  });
+}
+
+// ============================================
+// SỐ CHẠY: giá và số lệnh, chạy một lần khi cuộn tới
+// ============================================
+function initCounters() {
+  document.querySelectorAll('.cmd-tab').forEach(tab => {
+    const n = commandsData.filter(c => (c.tool || 'nmk') === tab.dataset.filter).length;
+    const b = document.createElement('span');
+    b.className = 'tab-count';
+    b.textContent = n;
+    tab.appendChild(b);
+  });
+  if (calmMotion) return;
+
+  const run = el => {
+    const text = el.textContent;
+    const end = Number(text.replace(/\D/g, ''));
+    const from = 10 ** (String(end).length - 1);
+    const tail = text.replace(/^[\d.]+/, '');
+    const t0 = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - t0) / 1100);
+      if (k === 1) { el.textContent = text; return; }
+      const v = from + (end - from) * (1 - (1 - k) ** 3);
+      const round = end >= 1000 ? Math.round(v / 1000) * 1000 : Math.round(v);
+      el.textContent = String(round).replace(/\B(?=(\d{3})+$)/g, '.') + tail;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    run(e.target);
+  }), { threshold: 0.7 });
+  document.querySelectorAll('.product-price strong, .tab-count').forEach(el => io.observe(el));
+}
+
+// ============================================
+// THẺ NGHIÊNG THEO CHUỘT
+// ============================================
+function initTilt() {
+  if (calmMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--ry', `${((x - 0.5) * 5).toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${((0.5 - y) * 4).toFixed(2)}deg`);
+      card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+      card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    });
+    card.addEventListener('pointerleave', () => ['--rx', '--ry'].forEach(k => card.style.removeProperty(k)));
   });
 }
 
@@ -536,4 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCommands();
   initScrollReveal();
   initToolSwitch();
+  initClips();
+  initCounters();
+  initTilt();
 });
