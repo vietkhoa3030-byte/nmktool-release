@@ -9,8 +9,9 @@ const NMK_CONTACT = {
   author: 'Nguyễn Việt Khoa',
   phone: '0393.879.333',
   zalo: 'https://zalo.me/0393879333',
+  tiktok: 'https://www.tiktok.com/@GIAITRIVK',
+  youtube: 'https://www.youtube.com/watch?v=AN4DVih572s',
   repo: 'https://github.com/vietkhoa3030-byte/nmktool-release',
-  releases: 'https://github.com/vietkhoa3030-byte/nmktool-release/releases',
   latestApi: 'https://api.github.com/repos/vietkhoa3030-byte/nmktool-release/releases/latest'
 };
 
@@ -136,13 +137,14 @@ function switchLang(lang) {
 // ============================================
 // NAVBAR SCROLL EFFECT
 // ============================================
-const navbar = document.getElementById('navbar');
+const siteHeader = document.getElementById('siteHeader');
 
 window.addEventListener('scroll', () => {
+  if (!siteHeader) return;
   if (window.scrollY > 50) {
-    navbar.classList.add('scrolled');
+    siteHeader.classList.add('scrolled');
   } else {
-    navbar.classList.remove('scrolled');
+    siteHeader.classList.remove('scrolled');
   }
 });
 
@@ -152,18 +154,22 @@ window.addEventListener('scroll', () => {
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 
-navToggle.addEventListener('click', () => {
-  navToggle.classList.toggle('open');
-  navLinks.classList.toggle('open');
-});
-
-// Close menu on link click
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navToggle.classList.remove('open');
-    navLinks.classList.remove('open');
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
-});
+
+  // Close menu on link click
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navToggle.classList.remove('open');
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
 
 // ============================================
 // PARTICLES ANIMATION (NMK cyan / violet)
@@ -352,8 +358,8 @@ function initScrollReveal() {
       }
     });
   }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
+    threshold: 0.05,
+    rootMargin: '0px 0px -40px 0px'
   });
 
   document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger-children').forEach(el => {
@@ -374,7 +380,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
     const target = document.querySelector(href);
     if (target) {
-      const offset = 80;
+      const offset = 104;
       const targetPos = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: targetPos, behavior: 'smooth' });
     }
@@ -452,7 +458,8 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ============================================
-// GITHUB LATEST RELEASE (badge + installer links)
+// GITHUB LATEST RELEASE (version badge only)
+// Trang web KHÔNG đăng link tải bộ cài — mọi liên hệ qua Zalo.
 // ============================================
 async function loadLatestRelease() {
   try {
@@ -474,27 +481,8 @@ async function loadLatestRelease() {
       badge.setAttribute('data-en', enText);
       badge.textContent = currentLang === 'vi' ? viText : enText;
     }
-
-    // Update installer links from release assets
-    const assets = Array.isArray(data.assets) ? data.assets : [];
-    const zwAsset = assets.find(a => /zwcad/i.test(a.name));
-    const acadAsset = assets.find(a => /setup.*\.exe$/i.test(a.name) && !/zwcad/i.test(a.name));
-
-    const dlAutoCad = document.getElementById('dlAutoCad');
-    const dlZwcad = document.getElementById('dlZwcad');
-    if (dlAutoCad && acadAsset && acadAsset.browser_download_url) {
-      dlAutoCad.href = acadAsset.browser_download_url;
-    }
-    if (dlZwcad && zwAsset && zwAsset.browser_download_url) {
-      dlZwcad.href = zwAsset.browser_download_url;
-    }
-    if (data.html_url) {
-      document.querySelectorAll('[data-release-link]').forEach(a => {
-        a.href = data.html_url;
-      });
-    }
   } catch (err) {
-    // Offline hoặc bị giới hạn API: giữ nguyên link tĩnh trên trang
+    // Offline hoặc bị giới hạn API: giữ nguyên phiên bản tĩnh trên trang
   }
 }
 
