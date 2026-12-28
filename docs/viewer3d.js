@@ -3,7 +3,7 @@
 (() => {
   'use strict';
 
-  const V = '?v=20261229d';
+  const V = '?v=20261229e';
   const RAD = Math.PI / 180;
 
   // Góc nhìn đầu tiên trùng góc của ảnh tĩnh. si / sky / exp: nắng, trời, phơi sáng
@@ -386,7 +386,7 @@
   const phone = matchMedia('(pointer: coarse)').matches;
 
   let T, R, K, canvas, cur = null, busy = null, seen = false, raf = 0, last = 0, spin = !calm, drag = null, vel = 0, dead = false;
-  let slow = 0, frames = 0, scale = Math.min(window.devicePixelRatio || 1, phone ? 1.75 : 2);
+  let slow = 0, bad = 0, frames = 0, scale = Math.min(window.devicePixelRatio || 1, phone ? 1.75 : 2);
   const stages = {};
   const view = tool => card.querySelector(`.tool-view[data-model="${tool}"]`);
   const active = () => card.querySelector('.tool-panel.active').dataset.tool;
@@ -478,7 +478,7 @@
       if (!R) await start();
       if (!stages[tool]) {
         const m = MODELS[tool], g = await m.build(K);
-        stages[tool] = Object.assign(makeStage(T, m, g, phone ? 1024 : 2048, phone ? 2 : 3), { tool });
+        stages[tool] = Object.assign(makeStage(T, m, g, phone ? 1024 : 2048, 2), { tool });
       }
       if (active() !== tool) return;
       const st = stages[tool], v = view(tool);
@@ -511,10 +511,13 @@
     }
     aim(cur, cur.yaw, cur.pitch);
     R.render(cur.sc, cur.cam);
-    // Máy yếu: giảm độ nét, vẫn chậm thì thôi tự quay
-    if (spin && ++frames <= 160) {
-      slow += dt;
-      if (frames % 40 === 0) { if (slow / 40 > 34) { if (scale > 1) { scale = 1; fit(); } else spin = false; } slow = 0; }
+    // Máy yếu: đa số khung hình chậm thì giảm độ nét, vẫn chậm hai đợt liền thì thôi tự quay. Bỏ qua lúc mới tải
+    if (spin && now - cur.t0 > 1500 && ++frames <= 300) {
+      if (dt > 45) slow++;
+      if (frames % 60 === 0) {
+        if (slow < 40) bad = 0; else if (scale > 1) { scale = 1; fit(); } else if (++bad > 1) spin = false;
+        slow = 0;
+      }
     }
     if (spin || drag || vel) wake(); else last = 0;
   }
