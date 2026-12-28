@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NMKTOOL — Bộ công cụ biện pháp thi công &amp; kết cấu CAD cho AutoCAD, ZWCAD</title>
-  <meta name="description" content="NMKTOOL — Bộ công cụ tự động hóa bản vẽ biện pháp thi công và mặt bằng kết cấu KATA trên AutoCAD 2018–2027 và ZWCAD 2026: giàn giáo Ringlock, Giáo nêm, Giáo H &amp; Bao che, cốp pha dầm – cột vách – móng – nhôm, bảng khối lượng và trình xem 3D Web." />
-  <meta name="keywords" content="NMKTOOL, AutoCAD plugin, ZWCAD, biện pháp thi công, KATA, Ringlock, giáo nêm, giáo H, bao che, cốp pha dầm, cốp pha nhôm, cốp pha móng, bảng khối lượng, 3D Web, Nguyễn Việt Khoa" />
+  <title>NMKTOOL, NADTOOL, VKHT TOOL — Bộ công cụ biện pháp thi công cho AutoCAD, ZWCAD</title>
+  <meta name="description" content="NMKTOOL: mặt bằng KATA, giàn giáo Ringlock – Giáo nêm – Giáo H, cốp pha, khối lượng và 3D Web. NADTOOL: đào đất, cừ Larsen, shoring. VKHT TOOL: tường xây, cửa, bổ trụ, lanh tô. Chạy trên AutoCAD 2018–2027 và ZWCAD 2026, giá từ 400.000đ." />
+  <meta name="keywords" content="NMKTOOL, NADTOOL, VKHT TOOL, đào đất, shoring, cừ Larsen, tường xây, lanh tô, bổ trụ, AutoCAD plugin, ZWCAD, biện pháp thi công, KATA, Ringlock, giáo nêm, giáo H, bao che, cốp pha dầm, cốp pha nhôm, cốp pha móng, bảng khối lượng, 3D Web, Nguyễn Việt Khoa" />
   <meta name="author" content="Nguyễn Việt Khoa" />
   <meta name="theme-color" content="#050912" />
-  <meta property="og:title" content="NMKTOOL — Bộ công cụ biện pháp thi công &amp; kết cấu CAD" />
-  <meta property="og:description" content="KATA+, Ringlock, Giáo nêm, Giáo H &amp; Bao che, cốp pha dầm – cột vách – móng – nhôm, bảng khối lượng và 3D Web trên AutoCAD 2018–2027 &amp; ZWCAD 2026." />
+  <meta property="og:title" content="NMKTOOL, NADTOOL, VKHT TOOL — Bộ công cụ biện pháp thi công CAD" />
+  <meta property="og:description" content="Giàn giáo, cốp pha, đào đất, shoring và tường xây trên AutoCAD 2018–2027 &amp; ZWCAD 2026. Khối lượng Excel, mô hình 3D. Giá từ 400.000đ." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/x-icon" href="images/logo.ico" />
   <link rel="stylesheet" href="style.css" />
@@ -45,6 +45,7 @@
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Điều hướng chính">
+          <a href="#products" data-vi="Sản phẩm" data-en="Products">Sản phẩm</a>
           <a href="#features" data-vi="Tính năng" data-en="Features">Tính năng</a>
           <a href="#commands" data-vi="Bảng lệnh" data-en="Commands">Bảng lệnh</a>
           <a href="#gallery" data-vi="Hình ảnh" data-en="Gallery">Hình ảnh</a>
@@ -110,39 +111,10 @@
         </a>
       </div>
 
-      <div class="hero-terminal reveal">
-        <div class="terminal-header">
-          <span class="terminal-dot red"></span>
-          <span class="terminal-dot yellow"></span>
-          <span class="terminal-dot green"></span>
-          <span class="terminal-title">NMKTOOL Command Line</span>
-        </div>
-        <div class="terminal-body">
-          <div class="terminal-line">
-            <span class="terminal-prompt">Command:</span>
-            <span class="terminal-cmd">NMK</span>
-          </div>
-          <div class="terminal-output terminal-success" data-vi="✓ Mở Palette NMKTOOL — 11 tab chức năng" data-en="✓ NMKTOOL Palette opened — 11 tabs">✓ Mở Palette NMKTOOL — 11 tab chức năng</div>
-          <div class="terminal-output" data-vi="  → KATA+ · Ringlock · Giáo nêm · Giáo H · Cốp pha · Nhôm" data-en="  → KATA+ · Ringlock · Wedge · H-Frame · Formwork · Aluminium">  → KATA+ · Ringlock · Giáo nêm · Giáo H · Cốp pha · Nhôm</div>
-          <div class="terminal-line">
-            <span class="terminal-prompt">Command:</span>
-            <span class="terminal-cmd">NMKR_VRS</span>
-          </div>
-          <div class="terminal-output terminal-success" data-vi="✓ Rải giáo sàn Ringlock thành công" data-en="✓ Ringlock slab scaffolding generated">✓ Rải giáo sàn Ringlock thành công</div>
-          <div class="terminal-output" data-vi="  → Bước 1200;600 | Giằng chéo | Xà gồ 4000;3000;2000" data-en="  → Spacing 1200;600 | Bracing | Purlins 4000;3000;2000">  → Bước 1200;600 | Giằng chéo | Xà gồ 4000;3000;2000</div>
-          <div class="terminal-line">
-            <span class="terminal-prompt">Command:</span>
-            <span class="terminal-cmd">NMKVANSAN</span>
-          </div>
-          <div class="terminal-output terminal-success" data-vi="✓ Rải ván khuôn sàn 1220×2440 hoàn tất" data-en="✓ 1220×2440 slab formwork laid out">✓ Rải ván khuôn sàn 1220×2440 hoàn tất</div>
-          <div class="terminal-output" data-vi="  → Tự trừ lỗ mở | Miếng cắt tự ghép tấm" data-en="  → Openings auto-subtracted | Cut pieces paired">  → Tự trừ lỗ mở | Miếng cắt tự ghép tấm</div>
-          <div class="terminal-line">
-            <span class="terminal-prompt">Command:</span>
-            <span class="terminal-cmd terminal-highlight">NMKWEB3DBOM</span>
-          </div>
-          <div class="terminal-output terminal-success" data-vi="✓ Đồng bộ 2D – BOM – 3D &amp; xuất Excel ▸" data-en="✓ 2D – BOM – 3D synced &amp; exported to Excel ▸">✓ Đồng bộ 2D – BOM – 3D &amp; xuất Excel ▸</div>
-        </div>
-      </div>
+      <figure class="hero-visual reveal">
+        <img src="images/hero-3d-ringlock.webp" width="1521" height="890" alt="Mô hình 3D giàn giáo Ringlock, xà gồ và ván sàn dựng bằng NMKTOOL" fetchpriority="high" />
+        <figcaption data-vi="Mô hình 3D giáo Ringlock do NMKTOOL dựng từ mặt bằng CAD" data-en="Ringlock 3D model built by NMKTOOL from the CAD plan">Mô hình 3D giáo Ringlock do NMKTOOL dựng từ mặt bằng CAD</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -402,12 +374,12 @@
         </article>
 
         <article class="gallery-card">
-          <div class="gallery-media"><img src="images/gallery-3d-cot-vach.jpg" alt="3D cốp pha cột vách và dầm" loading="lazy" /></div>
+          <div class="gallery-media"><img src="images/gallery-3d-cop-pha-dam.jpg" alt="3D cốp pha dầm: ván thành, xà gồ, ty và giáo chống" loading="lazy" /></div>
           <div class="gallery-body">
-            <span class="tag" data-vi="Cột / Vách" data-en="Column / Wall">Cột / Vách</span>
-            <h4 data-vi="3D cột/vách — chống xiên, ty &amp; dầm" data-en="Column/Wall 3D — Rakers, Ties &amp; Beams">3D cột/vách — chống xiên, ty &amp; dầm</h4>
-            <p data-vi="Cốp pha cột/vách, chống xiên, ty xuyên và ván thành dầm hiển thị đồng bộ trong trình xem 3D." data-en="Column/wall formwork, rakers, tie rods and beam side boards shown together in the 3D viewer.">Cốp pha cột/vách, chống xiên, ty xuyên và ván thành dầm hiển thị đồng bộ trong trình xem 3D.</p>
-            <div class="gallery-meta"><span class="meta-dot"></span><span>NMKTOOL · Cột / Vách</span></div>
+            <span class="tag" data-vi="Cốp pha dầm" data-en="Beam Formwork">Cốp pha dầm</span>
+            <h4 data-vi="3D cốp pha dầm &amp; ván sàn" data-en="Beam Formwork &amp; Slab Deck 3D">3D cốp pha dầm &amp; ván sàn</h4>
+            <p data-vi="Ván thành, ván đáy, xà gồ, ty và bát chuồn dựng đúng vị trí trên hệ giáo chống." data-en="Side and soffit boards, purlins, tie rods and wing nuts placed on the supporting scaffold.">Ván thành, ván đáy, xà gồ, ty và bát chuồn dựng đúng vị trí trên hệ giáo chống.</p>
+            <div class="gallery-meta"><span class="meta-dot"></span><span>NMKTOOL · Cốp pha dầm</span></div>
           </div>
         </article>
 
@@ -473,7 +445,7 @@
         </div>
 
         <div class="workflow-step reveal">
-          <div class="workflow-media"><img src="images/gallery-3d-cot-vach.jpg" alt="3D cốp pha cột vách và dầm" loading="lazy" /></div>
+          <div class="workflow-media"><img src="images/gallery-3d-cop-pha-dam.jpg" alt="3D cốp pha dầm: ván thành, xà gồ, ty và giáo chống" loading="lazy" /></div>
           <div class="workflow-copy">
             <span class="workflow-num">03</span>
             <h3 data-vi="Cốp pha dầm – cột vách – móng – nhôm" data-en="Beam – Column/Wall – Pile-Cap – Aluminium Formwork">Cốp pha dầm – cột vách – móng – nhôm</h3>
@@ -502,67 +474,135 @@
   </section>
 
   <!-- ============================================
-       PRICING
+       PRODUCTS: NADTOOL + VKHT TOOL
        ============================================ -->
-  <section class="section pricing-section" id="pricing">
+  <section class="section products-section" id="products">
     <div class="container">
       <div class="section-head reveal">
-        <h2 class="section-title" data-vi="Báo giá &amp; cấp quyền" data-en="Pricing &amp; Licensing">Báo giá &amp; cấp quyền</h2>
+        <h2 class="section-title" data-vi="NADTOOL &amp; VKHT TOOL" data-en="NADTOOL &amp; VKHT TOOL">NADTOOL &amp; VKHT TOOL</h2>
         <span class="title-rule" aria-hidden="true"></span>
-        <p class="section-sub" data-vi="NMKTOOL cấp key theo từng phân hệ hoặc trọn bộ 11 tab (NMK2ALL), gắn với Mã máy. Liên hệ Zalo 0393.879.333 để nhận báo giá, bộ cài và key kích hoạt." data-en="NMKTOOL licenses keys per module or as the full 11-tab suite (NMK2ALL), bound to your Machine ID. Contact Zalo 0393.879.333 for pricing, the installer and your activation key.">NMKTOOL cấp key theo từng phân hệ hoặc trọn bộ 11 tab (NMK2ALL), gắn với Mã máy. Liên hệ Zalo 0393.879.333 để nhận báo giá, bộ cài và key kích hoạt.</p>
+        <p class="section-sub" data-vi="NMKTOOL lo giàn giáo và cốp pha. NADTOOL lo phần đào đất, VKHT TOOL lo phần tường xây. Mỗi bộ cài và mua riêng, đều chạy trên AutoCAD 2018–2027 và ZWCAD 2026." data-en="NMKTOOL covers scaffolding and formwork, NADTOOL covers excavation and VKHT TOOL covers masonry. Each is installed and sold separately, and all run on AutoCAD 2018–2027 and ZWCAD 2026.">NMKTOOL lo giàn giáo và cốp pha. NADTOOL lo phần đào đất, VKHT TOOL lo phần tường xây. Mỗi bộ cài và mua riêng, đều chạy trên AutoCAD 2018–2027 và ZWCAD 2026.</p>
+      </div>
+
+      <div class="workflow-list">
+        <article class="workflow-step product-row reveal" id="nadtool">
+          <div class="workflow-media"><img src="images/nadtool-dao-dat-shoring.jpg" alt="Bảng SHORING của NADTOOL và mô hình 3D hố đào có cừ Larsen" loading="lazy" /></div>
+          <div class="workflow-copy">
+            <span class="tag" data-vi="Đào đất &amp; shoring" data-en="Excavation &amp; Shoring">Đào đất &amp; shoring</span>
+            <h3><span class="gradient-text">NADTOOL</span></h3>
+            <p class="product-tagline" data-vi="Bản vẽ biện pháp đào đất và hệ chống hố đào." data-en="Excavation method drawings and pit shoring systems.">Bản vẽ biện pháp đào đất và hệ chống hố đào.</p>
+            <ul>
+              <li data-vi="Vẽ mặt bằng mái dốc, mặt cắt qua 2 điểm, gộp nhiều hố đào giao nhau" data-en="Slope plans, 2-point sections and merged overlapping pits">Vẽ mặt bằng mái dốc, mặt cắt qua 2 điểm, gộp nhiều hố đào giao nhau</li>
+              <li data-vi="Khối lượng đào xuất Excel hoặc bảng CAD, mô hình 3D hố đào" data-en="Excavation quantities to Excel or a CAD table, 3D pit model">Khối lượng đào xuất Excel hoặc bảng CAD, mô hình 3D hố đào</li>
+              <li data-vi="Tường vây và cừ Larsen" data-en="Diaphragm walls and Larsen sheet piles">Tường vây và cừ Larsen</li>
+              <li data-vi="Dầm biên, chống ngang, chống góc, chống chéo H350 / H400, kích thủy lực, kingpost" data-en="Walers, struts, corner and raking braces in H350 / H400, hydraulic jacks, kingposts">Dầm biên, chống ngang, chống góc, chống chéo H350 / H400, kích thủy lực, kingpost</li>
+            </ul>
+            <div class="product-cmds"><span class="cmd-pill">NAD</span><span class="cmd-pill">VDDMB</span><span class="cmd-pill">VDDMC</span><span class="cmd-pill">VDDKL</span><span class="cmd-pill">VDDLARSEN</span><span class="cmd-pill">VDDSHCHONG</span></div>
+            <div class="product-buy">
+              <div class="product-price"><strong>400.000đ</strong><span data-vi="vĩnh viễn · 1 máy" data-en="lifetime · 1 computer">vĩnh viễn · 1 máy</span></div>
+              <button class="btn btn-primary" type="button" onclick="openRegModal('nad')" data-vi="💬 Đặt mua qua Zalo" data-en="💬 Order on Zalo">💬 Đặt mua qua Zalo</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="workflow-step product-row reverse reveal" id="vkhttool">
+          <div class="workflow-media"><img src="images/vkhttool-3d-mat-bang.jpg" alt="Mô hình 3D tường xây và mặt bằng ghi kích thước vẽ bằng VKHT TOOL" loading="lazy" /></div>
+          <div class="workflow-copy">
+            <span class="tag" data-vi="Tường xây &amp; hoàn thiện" data-en="Masonry &amp; Finishing">Tường xây &amp; hoàn thiện</span>
+            <h3><span class="gradient-text">VKHT TOOL</span></h3>
+            <p class="product-tagline" data-vi="Bản vẽ kiến trúc, tường xây và khối lượng hoàn thiện." data-en="Architectural masonry drawings and finishing quantities.">Bản vẽ kiến trúc, tường xây và khối lượng hoàn thiện.</p>
+            <ul>
+              <li data-vi="Vẽ tường xây kèm lớp trát, tường thu hồi, cửa đi và cửa sổ" data-en="Masonry walls with plaster, gable walls, doors and windows">Vẽ tường xây kèm lớp trát, tường thu hồi, cửa đi và cửa sổ</li>
+              <li data-vi="Tự bố trí bổ trụ, lanh tô, giằng tường" data-en="Automatic piers, lintels and tie beams">Tự bố trí bổ trụ, lanh tô, giằng tường</li>
+              <li data-vi="Tự ghi kích thước, vẽ mặt cắt, mặt đứng và mô hình 3D" data-en="Automatic dimensions, sections, elevations and a 3D model">Tự ghi kích thước, vẽ mặt cắt, mặt đứng và mô hình 3D</li>
+              <li data-vi="Khối lượng xây, trát xuất Excel còn nguyên công thức" data-en="Masonry and plaster quantities to Excel with live formulas">Khối lượng xây, trát xuất Excel còn nguyên công thức</li>
+            </ul>
+            <div class="product-cmds"><span class="cmd-pill">VKHT</span><span class="cmd-pill">VBTUONG</span><span class="cmd-pill">VBCUA</span><span class="cmd-pill">VBBOTRU</span><span class="cmd-pill">VBLANHTO</span><span class="cmd-pill">VBKLTUONG</span></div>
+            <div class="product-buy">
+              <div class="product-price"><strong>400.000đ</strong><span data-vi="vĩnh viễn · 1 máy" data-en="lifetime · 1 computer">vĩnh viễn · 1 máy</span></div>
+              <button class="btn btn-primary" type="button" onclick="openRegModal('vkht')" data-vi="💬 Đặt mua qua Zalo" data-en="💬 Order on Zalo">💬 Đặt mua qua Zalo</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PRICING
+       ============================================ -->
+  <section class="section pricing-section alt" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title" data-vi="Báo giá" data-en="Pricing">Báo giá</h2>
+        <span class="title-rule" aria-hidden="true"></span>
+        <p class="section-sub" data-vi="Mỗi key dùng cho một máy, chạy được trên cả AutoCAD và ZWCAD của máy đó. Nhắn Zalo 0393.879.333 để nhận bộ cài và key." data-en="Each key covers one computer and works in both AutoCAD and ZWCAD on it. Message Zalo 0393.879.333 for the installer and your key.">Mỗi key dùng cho một máy, chạy được trên cả AutoCAD và ZWCAD của máy đó. Nhắn Zalo 0393.879.333 để nhận bộ cài và key.</p>
       </div>
 
       <div class="pricing-grid reveal">
-        <div class="pricing-card" id="pricing-module">
-          <div class="pricing-icon">🧩</div>
-          <h3 class="pricing-name" data-vi="Theo phân hệ" data-en="Per Module">Theo phân hệ</h3>
-          <p class="pricing-desc" data-vi="Mở khóa đúng tab bạn cần" data-en="Unlock only the tabs you need">Mở khóa đúng tab bạn cần</p>
+        <div class="pricing-card" id="pricing-nmk-year">
+          <div class="pricing-icon">🗓️</div>
+          <h3 class="pricing-name">NMKTOOL</h3>
+          <p class="pricing-desc" data-vi="Giàn giáo, cốp pha, KATA+" data-en="Scaffolding, formwork, KATA+">Giàn giáo, cốp pha, KATA+</p>
           <div class="pricing-price">
-            <span class="pricing-amount" data-vi="Liên hệ" data-en="Contact">Liên hệ</span>
-            <div class="pricing-period" data-vi="Báo giá theo từng nhóm key" data-en="Pricing per key group">Báo giá theo từng nhóm key</div>
+            <span class="pricing-amount">400.000đ</span>
+            <div class="pricing-period" data-vi="1 năm" data-en="per year">1 năm</div>
           </div>
           <ul class="pricing-features">
-            <li><span class="check">✓</span><span data-vi="Key riêng: VKRINGLOCK, VKWEDGE, VKGIAOH, VKBEAM, VKCOTVACH, VKMONG, VKNHOM, VKKATA" data-en="Individual keys: VKRINGLOCK, VKWEDGE, VKGIAOH, VKBEAM, VKCOTVACH, VKMONG, VKNHOM, VKKATA">Key riêng: VKRINGLOCK, VKWEDGE, VKGIAOH, VKBEAM, VKCOTVACH, VKMONG, VKNHOM, VKKATA</span></li>
-            <li><span class="check">✓</span><span data-vi="Kích hoạt theo Mã máy (HID)" data-en="Activated by Machine ID (HID)">Kích hoạt theo Mã máy (HID)</span></li>
-            <li><span class="check">✓</span><span data-vi="Quản lý key trong tab BẢN QUYỀN (NMKLIC)" data-en="Manage keys in the LICENSE tab (NMKLIC)">Quản lý key trong tab BẢN QUYỀN (NMKLIC)</span></li>
-            <li><span class="check">✓</span><span data-vi="Nhận key sau khi gửi Mã máy qua Zalo" data-en="Receive your key after sending the Machine ID via Zalo">Nhận key sau khi gửi Mã máy qua Zalo</span></li>
+            <li><span class="check">✓</span><span data-vi="Đủ 11 tab" data-en="All 11 tabs">Đủ 11 tab</span></li>
+            <li><span class="check">✓</span><span data-vi="Cập nhật ngay trong tab Bản quyền" data-en="Updates from the License tab">Cập nhật ngay trong tab Bản quyền</span></li>
+            <li><span class="check">✓</span><span data-vi="Hỗ trợ qua Zalo" data-en="Support on Zalo">Hỗ trợ qua Zalo</span></li>
           </ul>
-          <button type="button" onclick="openRegModal('module')" class="btn btn-outline btn-pricing" data-vi="💬 Nhận báo giá qua Zalo" data-en="💬 Get a quote on Zalo">💬 Nhận báo giá qua Zalo</button>
+          <button class="btn btn-outline btn-pricing" type="button" onclick="openRegModal('nmk-year')" data-vi="💬 Đặt mua qua Zalo" data-en="💬 Order on Zalo">💬 Đặt mua qua Zalo</button>
         </div>
 
-        <div class="pricing-card popular" id="pricing-all">
-          <div class="pricing-popular-badge" data-vi="⭐ Được chọn nhiều nhất" data-en="⭐ Most Popular">⭐ Được chọn nhiều nhất</div>
+        <div class="pricing-card popular" id="pricing-nmk-life">
+          <div class="pricing-popular-badge" data-vi="Trả một lần, dùng mãi" data-en="Pay once, keep it">Trả một lần, dùng mãi</div>
           <div class="pricing-icon">🚀</div>
-          <h3 class="pricing-name" data-vi="Trọn bộ 11 tab" data-en="Full 11-Tab Suite">Trọn bộ 11 tab</h3>
-          <p class="pricing-desc" data-vi="Một key mở khóa toàn bộ NMKTOOL" data-en="One key unlocks all of NMKTOOL">Một key mở khóa toàn bộ NMKTOOL</p>
+          <h3 class="pricing-name">NMKTOOL</h3>
+          <p class="pricing-desc" data-vi="Giàn giáo, cốp pha, KATA+" data-en="Scaffolding, formwork, KATA+">Giàn giáo, cốp pha, KATA+</p>
           <div class="pricing-price">
-            <span class="pricing-amount pricing-amount-code">NMK2ALL</span>
-            <div class="pricing-period" data-vi="Key trọn bộ — mọi tính năng" data-en="Master key — every feature">Key trọn bộ — mọi tính năng</div>
+            <span class="pricing-amount">900.000đ</span>
+            <div class="pricing-period" data-vi="Vĩnh viễn" data-en="Lifetime">Vĩnh viễn</div>
           </div>
           <ul class="pricing-features">
-            <li><span class="check">✓</span><span data-vi="Mở khóa toàn bộ 11 tab &amp; mọi tính năng" data-en="Unlocks all 11 tabs and every feature">Mở khóa toàn bộ 11 tab &amp; mọi tính năng</span></li>
-            <li><span class="check">✓</span><span data-vi="Kích hoạt theo Mã máy (HID) + mã phần cứng" data-en="Activated by Machine ID (HID) + hardware ID">Kích hoạt theo Mã máy (HID) + mã phần cứng</span></li>
-            <li><span class="check">✓</span><span data-vi="Cập nhật trực tiếp trong tab Bản quyền" data-en="Direct updates from the License tab">Cập nhật trực tiếp trong tab Bản quyền</span></li>
-            <li><span class="check">✓</span><span data-vi="Hỗ trợ kỹ thuật qua Zalo 0393.879.333" data-en="Technical support via Zalo 0393.879.333">Hỗ trợ kỹ thuật qua Zalo 0393.879.333</span></li>
+            <li><span class="check">✓</span><span data-vi="Đủ 11 tab" data-en="All 11 tabs">Đủ 11 tab</span></li>
+            <li><span class="check">✓</span><span data-vi="Cập nhật ngay trong tab Bản quyền" data-en="Updates from the License tab">Cập nhật ngay trong tab Bản quyền</span></li>
+            <li><span class="check">✓</span><span data-vi="Hỗ trợ qua Zalo" data-en="Support on Zalo">Hỗ trợ qua Zalo</span></li>
           </ul>
-          <button type="button" onclick="openRegModal('all')" class="btn btn-primary btn-pricing" data-vi="💬 Liên hệ nhận key" data-en="💬 Get your key">💬 Liên hệ nhận key</button>
+          <button class="btn btn-primary btn-pricing" type="button" onclick="openRegModal('nmk-life')" data-vi="💬 Đặt mua qua Zalo" data-en="💬 Order on Zalo">💬 Đặt mua qua Zalo</button>
         </div>
 
-        <div class="pricing-card" id="pricing-install">
-          <div class="pricing-icon">🛠️</div>
-          <h3 class="pricing-name" data-vi="Bộ cài &amp; cài đặt" data-en="Installer &amp; Setup">Bộ cài &amp; cài đặt</h3>
-          <p class="pricing-desc" data-vi="Bộ cài gửi trực tiếp qua Zalo, đúng phiên bản CAD của bạn" data-en="Installer sent directly via Zalo, matched to your CAD version">Bộ cài gửi trực tiếp qua Zalo, đúng phiên bản CAD của bạn</p>
+        <div class="pricing-card" id="pricing-nad">
+          <div class="pricing-icon">⛏️</div>
+          <h3 class="pricing-name">NADTOOL</h3>
+          <p class="pricing-desc" data-vi="Đào đất, cừ Larsen, shoring" data-en="Excavation, sheet piles, shoring">Đào đất, cừ Larsen, shoring</p>
           <div class="pricing-price">
-            <span class="pricing-amount pricing-amount-text" data-vi="Miễn phí" data-en="Free">Miễn phí</span>
-            <div class="pricing-period" data-vi="Bộ cài gửi trực tiếp qua Zalo, kèm hỗ trợ cài đặt từ xa" data-en="Installer sent directly via Zalo, with free remote setup support">Bộ cài gửi trực tiếp qua Zalo, kèm hỗ trợ cài đặt từ xa</div>
+            <span class="pricing-amount">400.000đ</span>
+            <div class="pricing-period" data-vi="Vĩnh viễn" data-en="Lifetime">Vĩnh viễn</div>
           </div>
           <ul class="pricing-features">
-            <li><span class="check">✓</span><span data-vi="Bộ cài AutoCAD 2018–2027 &amp; ZWCAD 2026" data-en="Installers for AutoCAD 2018–2027 &amp; ZWCAD 2026">Bộ cài AutoCAD 2018–2027 &amp; ZWCAD 2026</span></li>
-            <li><span class="check">✓</span><span data-vi="Tự sao lưu bản cũ vào thư mục Backups" data-en="Previous version backed up to Backups">Tự sao lưu bản cũ vào thư mục Backups</span></li>
-            <li><span class="check">✓</span><span data-vi="Giữ nguyên key &amp; thông số đã lưu" data-en="Keys and saved settings preserved">Giữ nguyên key &amp; thông số đã lưu</span></li>
-            <li><span class="check">✓</span><span data-vi="Thư viện block chuẩn KHOAISO.dwg đi kèm" data-en="Standard KHOAISO.dwg block library included">Thư viện block chuẩn KHOAISO.dwg đi kèm</span></li>
+            <li><span class="check">✓</span><span data-vi="Đủ hai tab Đào đất và Shoring" data-en="Both Excavation and Shoring tabs">Đủ hai tab Đào đất và Shoring</span></li>
+            <li><span class="check">✓</span><span data-vi="Khối lượng Excel, mô hình 3D" data-en="Excel quantities, 3D model">Khối lượng Excel, mô hình 3D</span></li>
+            <li><span class="check">✓</span><span data-vi="Hỗ trợ qua Zalo" data-en="Support on Zalo">Hỗ trợ qua Zalo</span></li>
           </ul>
-          <button type="button" onclick="openRegModal('install')" class="btn btn-outline btn-pricing" data-vi="💬 Nhận bộ cài qua Zalo" data-en="💬 Get the installer via Zalo">💬 Nhận bộ cài qua Zalo</button>
+          <button class="btn btn-outline btn-pricing" type="button" onclick="openRegModal('nad')" data-vi="💬 Đặt mua qua Zalo" data-en="💬 Order on Zalo">💬 Đặt mua qua Zalo</button>
+        </div>
+
+        <div class="pricing-card" id="pricing-vkht">
+          <div class="pricing-icon">🧱</div>
+          <h3 class="pricing-name">VKHT TOOL</h3>
+          <p class="pricing-desc" data-vi="Tường xây, cửa, bổ trụ, lanh tô" data-en="Walls, openings, piers, lintels">Tường xây, cửa, bổ trụ, lanh tô</p>
+          <div class="pricing-price">
+            <span class="pricing-amount">400.000đ</span>
+            <div class="pricing-period" data-vi="Vĩnh viễn" data-en="Lifetime">Vĩnh viễn</div>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span><span data-vi="Đủ các tab của VKHT TOOL" data-en="Every VKHT TOOL tab">Đủ các tab của VKHT TOOL</span></li>
+            <li><span class="check">✓</span><span data-vi="Khối lượng Excel, mô hình 3D" data-en="Excel quantities, 3D model">Khối lượng Excel, mô hình 3D</span></li>
+            <li><span class="check">✓</span><span data-vi="Hỗ trợ qua Zalo" data-en="Support on Zalo">Hỗ trợ qua Zalo</span></li>
+          </ul>
+          <button class="btn btn-outline btn-pricing" type="button" onclick="openRegModal('vkht')" data-vi="💬 Đặt mua qua Zalo" data-en="💬 Order on Zalo">💬 Đặt mua qua Zalo</button>
         </div>
       </div>
     </div>
@@ -571,7 +611,7 @@
   <!-- ============================================
        COMPATIBILITY
        ============================================ -->
-  <section class="section compat-section alt" id="compatibility">
+  <section class="section compat-section" id="compatibility">
     <div class="container">
       <div class="section-head reveal">
         <h2 class="section-title" data-vi="Hỗ trợ AutoCAD 2018–2027 &amp; ZWCAD 2026" data-en="Supports AutoCAD 2018–2027 &amp; ZWCAD 2026">Hỗ trợ AutoCAD 2018–2027 &amp; ZWCAD 2026</h2>
@@ -639,12 +679,12 @@
   <!-- ============================================
        FAQ
        ============================================ -->
-  <section class="section faq-section" id="faq">
+  <section class="section faq-section alt" id="faq">
     <div class="container">
       <div class="section-head reveal">
         <h2 class="section-title" data-vi="Câu hỏi thường gặp" data-en="Frequently Asked Questions">Câu hỏi thường gặp</h2>
         <span class="title-rule" aria-hidden="true"></span>
-        <p class="section-sub" data-vi="Những câu hỏi thường gặp về NMKTOOL, bản quyền và cài đặt." data-en="Common questions about NMKTOOL, licensing and setup.">Những câu hỏi thường gặp về NMKTOOL, bản quyền và cài đặt.</p>
+        <p class="section-sub" data-vi="Giá, bản quyền, cài đặt và cách dùng." data-en="Pricing, licensing, setup and usage.">Giá, bản quyền, cài đặt và cách dùng.</p>
       </div>
 
       <div class="faq-list reveal" id="faqList">
@@ -709,12 +749,22 @@
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question" id="faq-q7">
-            <span data-vi="Làm sao để nhận báo giá và key kích hoạt?" data-en="How do I get a quote and an activation key?">Làm sao để nhận báo giá và key kích hoạt?</span>
+          <button type="button" class="faq-question" id="faq-q8">
+            <span data-vi="Mua NMKTOOL có dùng được NADTOOL và VKHT TOOL không?" data-en="Does an NMKTOOL key unlock NADTOOL and VKHT TOOL?">Mua NMKTOOL có dùng được NADTOOL và VKHT TOOL không?</span>
             <span class="faq-icon" aria-hidden="true">⌄</span>
           </button>
           <div class="faq-answer">
-            <div class="faq-answer-content" data-vi="Liên hệ trực tiếp Zalo 0393.879.333 để được báo giá theo phân hệ hoặc trọn bộ NMK2ALL và nhận bộ cài dùng thử. Sau đó mở tab BẢN QUYỀN (NMKLIC), COPY Mã máy (HID) gửi qua Zalo và nhận key kích hoạt." data-en="Contact Zalo 0393.879.333 for a quote per module or for the full NMK2ALL suite and to get the trial installer. Then open the LICENSE tab (NMKLIC), COPY your Machine ID (HID), send it via Zalo and receive your activation key.">Liên hệ trực tiếp Zalo 0393.879.333 để được báo giá theo phân hệ hoặc trọn bộ NMK2ALL và nhận bộ cài dùng thử. Sau đó mở tab BẢN QUYỀN (NMKLIC), COPY Mã máy (HID) gửi qua Zalo và nhận key kích hoạt.</div>
+            <div class="faq-answer-content" data-vi="Không. Ba bộ công cụ cài riêng và dùng key riêng, bạn cần phần nào thì mua bộ đó. Cài cả ba trên cùng một máy vẫn được." data-en="No. The three tools have separate installers and separate keys, so you only buy what you need. All three can be installed on the same computer.">Không. Ba bộ công cụ cài riêng và dùng key riêng, bạn cần phần nào thì mua bộ đó. Cài cả ba trên cùng một máy vẫn được.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" id="faq-q7">
+            <span data-vi="Giá bao nhiêu và mua thế nào?" data-en="How much does it cost and how do I buy?">Giá bao nhiêu và mua thế nào?</span>
+            <span class="faq-icon" aria-hidden="true">⌄</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content" data-vi="NMKTOOL 400.000đ cho 1 năm hoặc 900.000đ vĩnh viễn. NADTOOL và VKHT TOOL mỗi bộ 400.000đ vĩnh viễn. Nhắn Zalo 0393.879.333 để nhận bộ cài, cài xong mở tab BẢN QUYỀN, sao chép Mã máy (HID) gửi lại qua Zalo rồi nhận key." data-en="NMKTOOL is 400,000đ for one year or 900,000đ lifetime. NADTOOL and VKHT TOOL are 400,000đ each, lifetime. Message Zalo 0393.879.333 for the installer, open the LICENSE tab, copy your Machine ID (HID), send it back on Zalo and receive your key.">NMKTOOL 400.000đ cho 1 năm hoặc 900.000đ vĩnh viễn. NADTOOL và VKHT TOOL mỗi bộ 400.000đ vĩnh viễn. Nhắn Zalo 0393.879.333 để nhận bộ cài, cài xong mở tab BẢN QUYỀN, sao chép Mã máy (HID) gửi lại qua Zalo rồi nhận key.</div>
           </div>
         </div>
       </div>
@@ -724,7 +774,7 @@
   <!-- ============================================
        CUSTOM SERVICE
        ============================================ -->
-  <section class="section service-section alt" id="custom-service">
+  <section class="section service-section" id="custom-service">
     <div class="container">
       <div class="section-head reveal">
         <h2 class="section-title" data-vi="Viết LSP &amp; Tools theo yêu cầu" data-en="Custom LSP &amp; Tools Development">Viết LSP &amp; Tools theo yêu cầu</h2>
@@ -788,10 +838,10 @@
           <span data-vi="Sẵn sàng tăng tốc" data-en="Ready to boost">Sẵn sàng tăng tốc</span>
           <span class="gradient-text" data-vi="công việc?" data-en="your productivity?">công việc?</span>
         </h2>
-        <p class="cta-subtitle" data-vi="Liên hệ Zalo 0393.879.333 để nhận báo giá, bộ cài và key kích hoạt — hoặc xem video giới thiệu để biết NMKTOOL làm được gì." data-en="Contact Zalo 0393.879.333 for pricing, the installer and your activation key — or watch the intro video to see what NMKTOOL can do.">Liên hệ Zalo 0393.879.333 để nhận báo giá, bộ cài và key kích hoạt — hoặc xem video giới thiệu để biết NMKTOOL làm được gì.</p>
+        <p class="cta-subtitle" data-vi="NMKTOOL từ 400.000đ một năm, NADTOOL và VKHT TOOL 400.000đ vĩnh viễn. Nhắn Zalo 0393.879.333 để nhận bộ cài và key." data-en="NMKTOOL from 400,000đ a year, NADTOOL and VKHT TOOL 400,000đ lifetime. Message Zalo 0393.879.333 for the installer and your key.">NMKTOOL từ 400.000đ một năm, NADTOOL và VKHT TOOL 400.000đ vĩnh viễn. Nhắn Zalo 0393.879.333 để nhận bộ cài và key.</p>
         <div class="cta-actions">
           <a href="https://zalo.me/0393879333" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
-            <span data-vi="💬 Nhận báo giá qua Zalo" data-en="💬 Get a quote via Zalo">💬 Nhận báo giá qua Zalo</span>
+            <span data-vi="💬 Đặt mua qua Zalo" data-en="💬 Order on Zalo">💬 Đặt mua qua Zalo</span>
           </a>
           <a href="#video" class="btn btn-white btn-lg">
             <span data-vi="▶ Xem video giới thiệu" data-en="▶ Watch intro video">▶ Xem video giới thiệu</span>
@@ -815,7 +865,7 @@
             <span class="brand-mark"><img src="images/logo-nav.png" alt="NMKTOOL" /></span>
             <span class="brand-text"><span class="brand-name">NMKTOOL</span><span class="brand-sub">CAD Tools</span></span>
           </a>
-          <p data-vi="Bộ công cụ bản vẽ biện pháp thi công &amp; kết cấu CAD: KATA+, giàn giáo, cốp pha, 3D Web và khối lượng. Phát triển bởi kỹ sư Nguyễn Việt Khoa." data-en="Construction planning &amp; structural CAD toolkit: KATA+, scaffolding, formwork, 3D Web and bills of materials. Developed by engineer Nguyễn Việt Khoa.">Bộ công cụ bản vẽ biện pháp thi công &amp; kết cấu CAD: KATA+, giàn giáo, cốp pha, 3D Web và khối lượng. Phát triển bởi kỹ sư Nguyễn Việt Khoa.</p>
+          <p data-vi="NMKTOOL, NADTOOL và VKHT TOOL: bộ công cụ vẽ biện pháp thi công, đào đất và tường xây trên CAD. Phát triển bởi kỹ sư Nguyễn Việt Khoa." data-en="NMKTOOL, NADTOOL and VKHT TOOL: CAD tools for construction methods, excavation and masonry. Developed by engineer Nguyễn Việt Khoa.">NMKTOOL, NADTOOL và VKHT TOOL: bộ công cụ vẽ biện pháp thi công, đào đất và tường xây trên CAD. Phát triển bởi kỹ sư Nguyễn Việt Khoa.</p>
 
           <div class="footer-socials">
             <a href="https://www.tiktok.com/@GIAITRIVK" target="_blank" rel="noopener" class="footer-social" aria-label="TikTok @GIAITRIVK" title="TikTok @GIAITRIVK">
@@ -839,8 +889,10 @@
         </div>
 
         <div class="footer-col">
-          <h4 data-vi="Sản phẩm" data-en="Product">Sản phẩm</h4>
-          <a href="#features" data-vi="Tính năng" data-en="Features">Tính năng</a>
+          <h4 data-vi="Sản phẩm" data-en="Products">Sản phẩm</h4>
+          <a href="#features">NMKTOOL</a>
+          <a href="#nadtool">NADTOOL</a>
+          <a href="#vkhttool">VKHT TOOL</a>
           <a href="#commands" data-vi="Bảng lệnh" data-en="Commands">Bảng lệnh</a>
           <a href="#gallery" data-vi="Hình ảnh" data-en="Gallery">Hình ảnh</a>
           <a href="#workflow" data-vi="Quy trình 4 bước" data-en="4-Step Workflow">Quy trình 4 bước</a>
@@ -889,22 +941,28 @@
 
       <div class="reg-modal-header">
         <div class="reg-modal-icon">🔑</div>
-        <h3 data-vi="Nhận báo giá &amp; kích hoạt" data-en="Get a Quote &amp; Activate">Nhận báo giá &amp; kích hoạt</h3>
-        <p id="regPlanDesc" data-vi="Trọn bộ NMK2ALL — 11 tab" data-en="NMK2ALL Full Suite — 11 tabs">Trọn bộ NMK2ALL — 11 tab</p>
+        <h3 data-vi="Báo giá &amp; kích hoạt" data-en="Pricing &amp; Activation">Báo giá &amp; kích hoạt</h3>
+        <p id="regPlanDesc" data-vi="NMKTOOL 400.000đ / năm hoặc 900.000đ vĩnh viễn
+NADTOOL 400.000đ vĩnh viễn
+VKHT TOOL 400.000đ vĩnh viễn" data-en="NMKTOOL 400,000đ / year or 900,000đ lifetime
+NADTOOL 400,000đ lifetime
+VKHT TOOL 400,000đ lifetime">NMKTOOL 400.000đ / năm hoặc 900.000đ vĩnh viễn
+NADTOOL 400.000đ vĩnh viễn
+VKHT TOOL 400.000đ vĩnh viễn</p>
       </div>
 
       <div class="reg-steps">
         <div class="reg-step">
           <span class="reg-step-num">1</span>
-          <span data-vi="Liên hệ Zalo 0393.879.333 để nhận báo giá, bộ cài và key kích hoạt." data-en="Contact Zalo 0393.879.333 for pricing, the installer and your activation key.">Liên hệ Zalo 0393.879.333 để nhận báo giá, bộ cài và key kích hoạt.</span>
+          <span data-vi="Nhắn Zalo 0393.879.333, báo tên bộ công cụ và phiên bản CAD để nhận bộ cài." data-en="Message Zalo 0393.879.333 with the tool name and your CAD version to get the installer.">Nhắn Zalo 0393.879.333, báo tên bộ công cụ và phiên bản CAD để nhận bộ cài.</span>
         </div>
         <div class="reg-step">
           <span class="reg-step-num">2</span>
-          <span data-vi="Mở CAD, gõ NMK (hoặc NMKTOOL) rồi vào tab BẢN QUYỀN — NMKLIC, bấm COPY để lấy Mã máy (HID) và gửi qua Zalo." data-en="Open CAD, type NMK (or NMKTOOL), go to the LICENSE tab — NMKLIC, click COPY to get your Machine ID (HID) and send it via Zalo.">Mở CAD, gõ NMK (hoặc NMKTOOL) rồi vào tab BẢN QUYỀN — NMKLIC, bấm COPY để lấy Mã máy (HID) và gửi qua Zalo.</span>
+          <span id="regStepOpen" data-vi="Cài xong mở CAD, gõ NMK, NAD hoặc VKHT rồi vào tab Bản quyền, sao chép Mã máy và gửi qua Zalo." data-en="After installing, open CAD, type NMK, NAD or VKHT, go to the License tab, copy your Machine ID and send it on Zalo.">Cài xong mở CAD, gõ NMK, NAD hoặc VKHT rồi vào tab Bản quyền, sao chép Mã máy và gửi qua Zalo.</span>
         </div>
         <div class="reg-step">
           <span class="reg-step-num">3</span>
-          <span data-vi="Dán key vào ô NHẬP KEY KÍCH HOẠT rồi bấm KÍCH HOẠT — các phân hệ được mở sẽ chuyển xanh." data-en="Paste the key into the ACTIVATION KEY box and click ACTIVATE — unlocked modules turn green.">Dán key vào ô NHẬP KEY KÍCH HOẠT rồi bấm KÍCH HOẠT — các phân hệ được mở sẽ chuyển xanh.</span>
+          <span data-vi="Nhận key, dán vào tab Bản quyền rồi bấm Kích hoạt." data-en="Paste the key you receive into the License tab and click Activate.">Nhận key, dán vào tab Bản quyền rồi bấm Kích hoạt.</span>
         </div>
       </div>
 

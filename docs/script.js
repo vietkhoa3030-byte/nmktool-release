@@ -432,23 +432,33 @@ window.addEventListener('scroll', updateActiveNav);
 // ============================================
 let currentPlan = 'all';
 
-function syncPlanDescription() {
-  const desc = document.getElementById('regPlanDesc');
-  if (!desc) return;
+// Giá và lệnh mở bảng của từng bộ công cụ, hiện trong cửa sổ báo giá
+const PLANS = {
+  all: {
+    vi: 'NMKTOOL 400.000đ / năm hoặc 900.000đ vĩnh viễn\nNADTOOL 400.000đ vĩnh viễn\nVKHT TOOL 400.000đ vĩnh viễn',
+    en: 'NMKTOOL 400,000đ / year or 900,000đ lifetime\nNADTOOL 400,000đ lifetime\nVKHT TOOL 400,000đ lifetime'
+  },
+  'nmk-year': { cmd: 'NMK', vi: 'NMKTOOL · 1 năm · 400.000đ', en: 'NMKTOOL · 1 year · 400,000đ' },
+  'nmk-life': { cmd: 'NMK', vi: 'NMKTOOL · Vĩnh viễn · 900.000đ', en: 'NMKTOOL · Lifetime · 900,000đ' },
+  nad: { cmd: 'NAD', vi: 'NADTOOL · Vĩnh viễn · 400.000đ', en: 'NADTOOL · Lifetime · 400,000đ' },
+  vkht: { cmd: 'VKHT', vi: 'VKHT TOOL · Vĩnh viễn · 400.000đ', en: 'VKHT TOOL · Lifetime · 400,000đ' }
+};
 
-  if (currentPlan === 'module') {
-    desc.setAttribute('data-vi', 'Theo phân hệ — VKWEDGE, VKRINGLOCK, VKBEAM, VKNHOM…');
-    desc.setAttribute('data-en', 'Per module — VKWEDGE, VKRINGLOCK, VKBEAM, VKNHOM…');
-    desc.textContent = currentLang === 'vi'
-      ? 'Theo phân hệ — VKWEDGE, VKRINGLOCK, VKBEAM, VKNHOM…'
-      : 'Per module — VKWEDGE, VKRINGLOCK, VKBEAM, VKNHOM…';
-  } else {
-    desc.setAttribute('data-vi', 'Trọn bộ NMK2ALL — 11 tab');
-    desc.setAttribute('data-en', 'NMK2ALL Full Suite — 11 tabs');
-    desc.textContent = currentLang === 'vi'
-      ? 'Trọn bộ NMK2ALL — 11 tab'
-      : 'NMK2ALL Full Suite — 11 tabs';
-  }
+function setBilingual(el, vi, en) {
+  if (!el) return;
+  el.setAttribute('data-vi', vi);
+  el.setAttribute('data-en', en);
+  el.textContent = currentLang === 'vi' ? vi : en;
+}
+
+function syncPlanDescription() {
+  const plan = PLANS[currentPlan] || PLANS.all;
+  setBilingual(document.getElementById('regPlanDesc'), plan.vi, plan.en);
+  setBilingual(
+    document.getElementById('regStepOpen'),
+    `Cài xong mở CAD, gõ ${plan.cmd || 'NMK, NAD hoặc VKHT'} rồi vào tab Bản quyền, sao chép Mã máy và gửi qua Zalo.`,
+    `After installing, open CAD, type ${plan.cmd || 'NMK, NAD or VKHT'}, go to the License tab, copy your Machine ID and send it on Zalo.`
+  );
 }
 
 function openRegModal(plan) {
