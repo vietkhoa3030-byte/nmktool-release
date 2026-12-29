@@ -6,6 +6,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 :root {
+  color-scheme: dark;
+
   /* Backgrounds */
   --bg-primary: #050912;
   --bg-alt: #070D1B;
@@ -2140,22 +2142,41 @@ button {
 }
 
 /* ============================================
-   COMBO 3 BỘ
+   COMBO 3 BỘ: cột thứ tư, cao hơn ba thẻ kia
    ============================================ */
+.products-section > .container {
+  max-width: 1560px;
+}
+
 .combo-card {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 24px 40px;
-  margin-top: 34px;
-  padding: 32px 36px 30px;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 24px 26px;
   color: #fff;
-  background: linear-gradient(100deg, #1A5FCC 0%, #4A48D2 48%, #8440D0 100%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(165deg, #1F6AE0 0%, #5A45DE 48%, #963CDC 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: var(--radius-xl);
-  box-shadow: 0 28px 70px -26px rgba(124, 82, 230, 0.85), 0 0 0 5px rgba(124, 82, 230, 0.14);
-  scroll-margin-top: calc(var(--topbar-h) + var(--header-h) + 30px);
+  box-shadow: 0 0 0 5px rgba(140, 96, 255, 0.24), 0 24px 80px -14px rgba(132, 84, 255, 0.85);
+  scroll-margin-top: calc(var(--topbar-h) + var(--header-h) + 40px);
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+/* Quầng sáng thở nhẹ quanh thẻ */
+.combo-card::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  border-radius: calc(var(--radius-xl) + 5px);
+  box-shadow: 0 0 70px 10px rgba(104, 170, 255, 0.55);
+  opacity: 0.35;
+  animation: combo-glow 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes combo-glow {
+  to { opacity: 1; }
 }
 
 /* Vệt sáng lướt qua thẻ */
@@ -2173,69 +2194,113 @@ button {
   top: -20%;
   bottom: -20%;
   left: 0;
-  width: 130px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  width: 120px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
   transform: translateX(-220px) skewX(-18deg);
-  animation: combo-shine 7s ease-in-out infinite;
+  animation: combo-shine 6s ease-in-out infinite;
 }
 
 @keyframes combo-shine {
-  0%, 55% { transform: translateX(-220px) skewX(-18deg); }
-  85%, 100% { transform: translateX(1400px) skewX(-18deg); }
+  0%, 60% { transform: translateX(-220px) skewX(-18deg); }
+  90%, 100% { transform: translateX(1300px) skewX(-18deg); }
 }
 
 .combo-badge {
   position: absolute;
   top: 0;
-  left: 36px;
-  padding: 5px 14px;
+  left: 50%;
+  padding: 7px 18px;
   color: #4A2BB5;
   background: #fff;
   border-radius: 999px;
-  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
-  font-size: 0.86rem;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.65);
+  font-size: 0.95rem;
   font-weight: 800;
   line-height: 1.4;
   white-space: nowrap;
-  transform: translateY(-50%);
+  transform: translate(-50%, -50%);
+}
+
+.combo-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
 .combo-card h3 {
   color: #fff;
-  font-size: 1.7rem;
+  font-size: 1.75rem;
   font-weight: 800;
   line-height: 1.25;
 }
 
+.combo-desc {
+  margin: 6px 0 18px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
 .combo-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
   gap: 8px;
-  margin-top: 12px;
-  font-size: 0.9rem;
-  font-weight: 700;
+  margin-bottom: 20px;
+  list-style: none;
+}
+
+.combo-tools li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 10px;
+  padding: 9px 13px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 12px;
+}
+
+.combo-tools b {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.combo-tools small {
+  grid-row: 2;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.8rem;
+  line-height: 1.4;
 }
 
 .combo-tools span {
-  padding: 4px 11px;
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 8px;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
   white-space: nowrap;
+}
+
+.combo-price {
+  padding: 16px 0 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .combo-price strong {
   display: block;
-  font-size: 2.55rem;
+  font-size: 2.6rem;
   font-variant-numeric: tabular-nums;
   font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.15;
   white-space: nowrap;
 }
 
 .combo-price p {
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.92);
   font-size: 0.92rem;
   line-height: 1.5;
 }
@@ -2247,58 +2312,87 @@ button {
 
 .combo-card .btn {
   position: relative;
-  min-width: 170px;
+  width: 100%;
+  font-weight: 800;
+}
+
+@media (min-width: 1280px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.12fr);
+  }
+
+  .product-card {
+    z-index: 1;
+    padding: 24px 20px 22px;
+  }
+
+  .product-list li {
+    font-size: 0.86rem;
+    text-wrap: pretty;
+  }
+
+  .combo-card {
+    margin: -18px 0 -18px 5px;
+  }
+
+  .products-section .section-head {
+    margin-bottom: 62px;
+  }
+
+  .products-section .perk-grid {
+    margin-top: 62px;
+  }
+}
+
+/* Màn hình vừa: combo nằm ngang dưới ba thẻ */
+@media (min-width: 961px) and (max-width: 1279px) {
+  .combo-card {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+    margin-top: 16px;
+    padding: 34px 30px 28px;
+  }
+
+  .combo-tools {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    margin-bottom: 0;
+  }
+
+  .combo-tools small,
+  .combo-tools span {
+    display: none;
+  }
+
+  .combo-price {
+    padding: 0;
+    border-top: 0;
+  }
+
+  .combo-desc {
+    margin-bottom: 12px;
+  }
+
+  .combo-card .btn {
+    width: auto;
+    min-width: 160px;
+  }
 }
 
 @media (max-width: 960px) {
   .combo-card {
-    grid-template-columns: minmax(0, 1fr) auto;
-    max-width: 640px;
-    margin-right: auto;
-    margin-left: auto;
-    padding: 32px 24px 24px;
-  }
-
-  .combo-main {
-    grid-column: 1 / -1;
-  }
-
-  .combo-badge {
-    left: 24px;
-  }
-}
-
-@media (max-width: 480px) {
-  .combo-card {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-    padding: 30px 18px 20px;
-  }
-
-  .combo-badge {
-    left: 18px;
-  }
-
-  .combo-card h3 {
-    font-size: 1.45rem;
-  }
-
-  .combo-tools {
-    gap: 6px;
-    font-size: 0.8rem;
-  }
-
-  .combo-tools span {
-    padding: 4px 8px;
-  }
-
-  .combo-card .btn {
-    width: 100%;
+    margin-top: 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .combo-shine {
     display: none;
+  }
+
+  .combo-card::before {
+    animation: none;
   }
 }

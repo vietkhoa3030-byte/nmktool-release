@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   <title>NMKTOOL, NADTOOL, VKHT TOOL — Bộ công cụ biện pháp thi công cho AutoCAD, ZWCAD</title>
   <meta name="description" content="NMKTOOL: mặt bằng KATA, giàn giáo Ringlock – Giáo nêm – Giáo H, cốp pha, khối lượng và 3D Web. NADTOOL: đào đất, cừ Larsen, shoring. VKHT TOOL: tường xây, cửa, bổ trụ, lanh tô. Chạy trên AutoCAD 2018–2027 và ZWCAD 2026, giá từ 400.000đ." />
   <meta name="keywords" content="NMKTOOL, NADTOOL, VKHT TOOL, đào đất, shoring, cừ Larsen, tường xây, lanh tô, bổ trụ, AutoCAD plugin, ZWCAD, biện pháp thi công, KATA, Ringlock, giáo nêm, giáo H, bao che, cốp pha dầm, cốp pha nhôm, cốp pha móng, bảng khối lượng, 3D Web, Nguyễn Việt Khoa" />
@@ -12,7 +13,7 @@
   <meta property="og:description" content="Giàn giáo, cốp pha, đào đất, shoring và tường xây trên AutoCAD 2018–2027 &amp; ZWCAD 2026. Khối lượng Excel, mô hình 3D. Giá từ 400.000đ." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/x-icon" href="images/logo.ico" />
-  <link rel="stylesheet" href="style.css?v=20261229g" />
+  <link rel="stylesheet" href="style.css?v=20261229h" />
 </head>
 <body>
 
@@ -233,22 +234,27 @@
             <a class="btn btn-outline" href="#commands" data-show-tool="vkht" data-vi="Xem lệnh" data-en="Commands">Xem lệnh</a>
           </div>
         </article>
-      </div>
 
-      <article class="combo-card reveal" id="combo">
-        <span class="combo-shine" aria-hidden="true"></span>
-        <span class="combo-badge" data-vi="Tiết kiệm 300.000đ" data-en="Save 300.000đ">Tiết kiệm 300.000đ</span>
-        <div class="combo-main">
-          <h3 data-vi="Combo 3 bộ vĩnh viễn" data-en="All 3 toolkits, lifetime">Combo 3 bộ vĩnh viễn</h3>
-          <div class="combo-tools"><span>NMKTOOL</span>+<span>NADTOOL</span>+<span>VKHT TOOL</span></div>
-        </div>
-        <div class="combo-price">
-          <p><span data-vi="Mua lẻ" data-en="Separately">Mua lẻ</span> <s>1.700.000đ</s></p>
-          <strong>1.400.000đ</strong>
-          <p data-vi="vĩnh viễn, trả một lần" data-en="lifetime, one payment">vĩnh viễn, trả một lần</p>
-        </div>
-        <button class="btn btn-white btn-lg" type="button" onclick="openRegModal('combo')" data-vi="💬 Đặt combo" data-en="💬 Order combo">💬 Đặt combo</button>
-      </article>
+        <article class="combo-card" id="combo">
+          <span class="combo-shine" aria-hidden="true"></span>
+          <span class="combo-badge" data-vi="Tiết kiệm 300.000đ" data-en="Save 300.000đ">Tiết kiệm 300.000đ</span>
+          <div class="combo-main">
+            <h3 data-vi="Combo 3 bộ" data-en="3-tool combo">Combo 3 bộ</h3>
+            <p class="combo-desc" data-vi="Đủ cả ba bộ, key vĩnh viễn." data-en="All three toolkits, lifetime keys.">Đủ cả ba bộ, key vĩnh viễn.</p>
+            <ul class="combo-tools">
+              <li><b>NMKTOOL</b><small data-vi="Giàn giáo &amp; cốp pha" data-en="Scaffolding &amp; Formwork">Giàn giáo &amp; cốp pha</small><span>900.000đ</span></li>
+              <li><b>NADTOOL</b><small data-vi="Đào đất &amp; shoring" data-en="Excavation &amp; Shoring">Đào đất &amp; shoring</small><span>400.000đ</span></li>
+              <li><b>VKHT TOOL</b><small data-vi="Tường xây &amp; hoàn thiện" data-en="Masonry &amp; Finishing">Tường xây &amp; hoàn thiện</small><span>400.000đ</span></li>
+            </ul>
+          </div>
+          <div class="combo-price">
+            <p><span data-vi="Mua lẻ" data-en="Separately">Mua lẻ</span> <s>1.700.000đ</s></p>
+            <strong>1.400.000đ</strong>
+            <p data-vi="vĩnh viễn, trả một lần" data-en="lifetime, one payment">vĩnh viễn, trả một lần</p>
+          </div>
+          <button class="btn btn-white btn-lg" type="button" onclick="openRegModal('combo')" data-vi="💬 Đặt combo" data-en="💬 Order combo">💬 Đặt combo</button>
+        </article>
+      </div>
 
       <div class="perk-grid reveal">
         <div class="perk">
@@ -624,7 +630,7 @@ Combo 3 bộ vĩnh viễn 1.400.000đ</p>
     </div>
   </div>
 
-  <script src="script.js?v=20261229g"></script>
+  <script src="script.js?v=20261229h"></script>
   <script src="viewer3d.js?v=20261229e" defer></script>
 </body>
 </html>

@@ -471,7 +471,7 @@ function initCounters() {
 // ============================================
 function initTilt() {
   if (calmMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  document.querySelectorAll('.product-card').forEach(card => {
+  document.querySelectorAll('.product-card, .combo-card').forEach(card => {
     card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
