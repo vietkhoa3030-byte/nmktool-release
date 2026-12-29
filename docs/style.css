@@ -2138,3 +2138,167 @@ button {
     display: none;
   }
 }
+
+/* ============================================
+   COMBO 3 BỘ
+   ============================================ */
+.combo-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 24px 40px;
+  margin-top: 34px;
+  padding: 32px 36px 30px;
+  color: #fff;
+  background: linear-gradient(100deg, #1A5FCC 0%, #4A48D2 48%, #8440D0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 28px 70px -26px rgba(124, 82, 230, 0.85), 0 0 0 5px rgba(124, 82, 230, 0.14);
+  scroll-margin-top: calc(var(--topbar-h) + var(--header-h) + 30px);
+}
+
+/* Vệt sáng lướt qua thẻ */
+.combo-shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.combo-shine::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 130px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: translateX(-220px) skewX(-18deg);
+  animation: combo-shine 7s ease-in-out infinite;
+}
+
+@keyframes combo-shine {
+  0%, 55% { transform: translateX(-220px) skewX(-18deg); }
+  85%, 100% { transform: translateX(1400px) skewX(-18deg); }
+}
+
+.combo-badge {
+  position: absolute;
+  top: 0;
+  left: 36px;
+  padding: 5px 14px;
+  color: #4A2BB5;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.combo-card h3 {
+  color: #fff;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.combo-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.combo-tools span {
+  padding: 4px 11px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.combo-price strong {
+  display: block;
+  font-size: 2.55rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.combo-price p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.combo-price s {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+}
+
+.combo-card .btn {
+  position: relative;
+  min-width: 170px;
+}
+
+@media (max-width: 960px) {
+  .combo-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    max-width: 640px;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 32px 24px 24px;
+  }
+
+  .combo-main {
+    grid-column: 1 / -1;
+  }
+
+  .combo-badge {
+    left: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .combo-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 30px 18px 20px;
+  }
+
+  .combo-badge {
+    left: 18px;
+  }
+
+  .combo-card h3 {
+    font-size: 1.45rem;
+  }
+
+  .combo-tools {
+    gap: 6px;
+    font-size: 0.8rem;
+  }
+
+  .combo-tools span {
+    padding: 4px 8px;
+  }
+
+  .combo-card .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .combo-shine {
+    display: none;
+  }
+}

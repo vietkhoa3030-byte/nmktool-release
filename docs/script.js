@@ -463,7 +463,7 @@ function initCounters() {
     io.unobserve(e.target);
     run(e.target);
   }), { threshold: 0.7 });
-  document.querySelectorAll('.product-price strong, .tab-count').forEach(el => io.observe(el));
+  document.querySelectorAll('.product-price strong, .combo-price strong, .tab-count').forEach(el => io.observe(el));
 }
 
 // ============================================
@@ -589,9 +589,10 @@ let currentPlan = 'all';
 // Giá và lệnh mở bảng của từng bộ công cụ, hiện trong cửa sổ báo giá
 const PLANS = {
   all: {
-    vi: 'NMKTOOL 400.000đ / năm hoặc 900.000đ vĩnh viễn\nNADTOOL 400.000đ vĩnh viễn\nVKHT TOOL 400.000đ vĩnh viễn',
-    en: 'NMKTOOL 400.000đ / year or 900.000đ lifetime\nNADTOOL 400.000đ lifetime\nVKHT TOOL 400.000đ lifetime'
+    vi: 'NMKTOOL 400.000đ / năm hoặc 900.000đ vĩnh viễn\nNADTOOL 400.000đ vĩnh viễn\nVKHT TOOL 400.000đ vĩnh viễn\nCombo 3 bộ vĩnh viễn 1.400.000đ',
+    en: 'NMKTOOL 400.000đ / year or 900.000đ lifetime\nNADTOOL 400.000đ lifetime\nVKHT TOOL 400.000đ lifetime\nAll 3 toolkits, lifetime 1.400.000đ'
   },
+  combo: { vi: 'Combo 3 bộ vĩnh viễn · 1.400.000đ\nNMKTOOL + NADTOOL + VKHT TOOL', en: 'All 3 toolkits, lifetime · 1.400.000đ\nNMKTOOL + NADTOOL + VKHT TOOL' },
   nmk: { cmd: 'NMK', vi: 'NMKTOOL · 400.000đ / 1 năm hoặc 900.000đ vĩnh viễn', en: 'NMKTOOL · 400.000đ / year or 900.000đ lifetime' },
   nad: { cmd: 'NAD', vi: 'NADTOOL · Vĩnh viễn · 400.000đ', en: 'NADTOOL · Lifetime · 400.000đ' },
   vkht: { cmd: 'VKHT', vi: 'VKHT TOOL · Vĩnh viễn · 400.000đ', en: 'VKHT TOOL · Lifetime · 400.000đ' }
