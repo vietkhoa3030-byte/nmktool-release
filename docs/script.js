@@ -10,7 +10,7 @@ const NMK_CONTACT = {
   phone: '0393.879.333',
   zalo: 'https://zalo.me/0393879333',
   tiktok: 'https://www.tiktok.com/@GIAITRIVK',
-  youtube: 'https://www.youtube.com/watch?v=AN4DVih572s',
+  youtube: 'https://www.youtube.com/watch?v=FUtj0QrnhYE',
   repo: 'https://github.com/vietkhoa3030-byte/nmktool-release'
 };
 
