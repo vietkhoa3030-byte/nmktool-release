@@ -180,9 +180,10 @@ function switchLang(lang) {
   // Update html lang
   document.documentElement.lang = lang;
 
-  // Re-render commands table & modal description
+  // Re-render commands table, modal description & visit counter formatting
   renderCommands(currentFilter);
   syncPlanDescription();
+  renderVisitStats();
 }
 
 // ============================================
@@ -637,6 +638,100 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ============================================
+// SITE VISIT COUNTER (Vercount API)
+// ============================================
+let visitStats = null;
+
+function formatVisitNumber(n) {
+  const num = Number(n);
+  if (!Number.isFinite(num) || num < 0) return '—';
+  return num.toLocaleString(currentLang === 'vi' ? 'vi-VN' : 'en-US');
+}
+
+function renderVisitStats() {
+  if (!visitStats) return;
+  const box = document.getElementById('visitCounter');
+  const viewsEl = document.getElementById('visitViews');
+  const usersEl = document.getElementById('visitUsers');
+  if (!box || !viewsEl || !usersEl) return;
+
+  viewsEl.textContent = formatVisitNumber(visitStats.pv);
+  usersEl.textContent = formatVisitNumber(visitStats.uv);
+  box.hidden = false;
+}
+
+async function initVisitCounter() {
+  const box = document.getElementById('visitCounter');
+  if (!box) return;
+
+  const CACHE_KEY = 'nvk_visit_stats_v1';
+  const UV_KEY = 'nvk_visit_uv_v1';
+  const CANONICAL_URL = 'https://nvktool.io.vn/';
+
+  // Show cached stats immediately while refreshing
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && Number.isFinite(cached.pv) && cached.pv > 0) {
+      visitStats = cached;
+      renderVisitStats();
+    }
+  } catch (_) {}
+
+  // Skip incrementing production counter when previewing locally
+  const isLocal = !/^https?:$/.test(location.protocol)
+    || /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(location.hostname);
+  if (isLocal) {
+    if (!visitStats) {
+      visitStats = { pv: 0, uv: 0 };
+      renderVisitStats();
+    }
+    return;
+  }
+
+  let isNewUv = true;
+  try {
+    const hasStorage = localStorage.getItem(UV_KEY) === '1';
+    const hasCookie = document.cookie.split('; ').some(c => c.startsWith(`${UV_KEY}=1`));
+    isNewUv = !(hasStorage || hasCookie);
+  } catch (_) {}
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
+
+  try {
+    const res = await fetch('https://events.vercount.one/api/v2/log', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: CANONICAL_URL, isNewUv }),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const json = await res.json();
+    const data = json && json.data ? json.data : json;
+    const pv = Number(data && (data.site_pv ?? data.page_pv));
+    const rawUv = Number(data && data.site_uv);
+
+    if (Number.isFinite(pv) && pv > 0) {
+      const uv = Number.isFinite(rawUv) && rawUv > 0 ? rawUv : 1;
+      visitStats = { pv, uv };
+      renderVisitStats();
+
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(visitStats));
+        if (isNewUv) {
+          localStorage.setItem(UV_KEY, '1');
+          document.cookie = `${UV_KEY}=1; path=/; max-age=31536000; samesite=lax`;
+        }
+      } catch (_) {}
+    }
+  } catch (_) {
+    clearTimeout(timer);
+  }
+}
+
+// ============================================
 // INITIALIZATION
 // ============================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -647,4 +742,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initClips();
   initCounters();
   initTilt();
+  initVisitCounter();
 });

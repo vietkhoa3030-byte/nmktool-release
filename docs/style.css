@@ -1615,6 +1615,56 @@ button {
   color: var(--brand-cyan);
 }
 
+.visit-counter {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(104, 214, 250, 0.06);
+  border: 1px solid rgba(104, 214, 250, 0.22);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.visit-counter[hidden] {
+  display: none;
+}
+
+.visit-counter-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-cyan);
+  box-shadow: 0 0 8px rgba(104, 214, 250, 0.75);
+  flex-shrink: 0;
+}
+
+.visit-counter-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.visit-counter-item svg {
+  color: var(--brand-cyan);
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+.visit-counter-item strong {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.visit-counter-sep {
+  color: var(--text-muted);
+}
+
 /* ============================================
    CONTACT / ACTIVATION MODAL
    ============================================ */
